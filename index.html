@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Automation Portfolio</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--text:#e7e9ee;--muted:#9aa3b2;--accent:#6ea8fe;--line:#262b36}
+@media (prefers-color-scheme: light){:root{--bg:#f7f8fa;--card:#fff;--text:#14171c;--muted:#5b6475;--accent:#2563eb;--line:#e3e6eb}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:920px;margin:0 auto;padding:48px 16px}
+h1{font-size:2rem;margin:0 0 8px}h2{margin-top:48px;font-size:1.3rem}
+p.lead{color:var(--muted);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h3{margin:0 0 6px;font-size:1.05rem}.card p{color:var(--muted);margin:0 0 12px;font-size:.95rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:.75rem;border:1px solid var(--line);border-radius:99px;padding:2px 8px;color:var(--muted)}
+a{color:var(--accent)}
+textarea,input{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit}
+textarea{min-height:110px}button{margin-top:10px;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:10px 16px;font:inherit;cursor:pointer}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;font-size:.85rem;white-space:pre-wrap}
+label{display:block;font-size:.85rem;color:var(--muted);margin:10px 0 4px}
+</style>
+</head>
+<body>
+<main>
+  <h1>AI Automation Projects</h1>
+  <p class="lead">Workflows that take repetitive business work — inboxes, invoices, data entry — and hand it to AI with validated, structured output.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3><a href="https://github.com/mhammaddiranyeng-cell/ai-email-triage">AI Email Triage</a></h3>
+      <p>Webhook service that classifies email, scores priority, extracts action items and drafts replies. Plugs into Zapier / Make / n8n.</p>
+      <div class="tags"><span>Python</span><span>FastAPI</span><span>Claude API</span><span>Structured outputs</span></div>
+    </div>
+    <div class="card">
+      <h3><a href="https://github.com/mhammaddiranyeng-cell/ai-invoice-extractor">AI Invoice Extractor</a></h3>
+      <p>Reads PDF invoices into validated JSON and a CSV ledger, flagging totals that don't add up.</p>
+      <div class="tags"><span>Python</span><span>Pydantic</span><span>PDF input</span><span>CLI</span></div>
+    </div>
+  </div>
+
+  <h2>Try it: email triage (runs in your browser)</h2>
+  <div class="card">
+    <p>This demo uses the offline rules engine from the Email Triage project, ported to JavaScript. The production version calls Claude for the same JSON shape.</p>
+    <label for="subj">Subject</label><input id="subj" value="Checkout is down">
+    <label for="body">Body</label><textarea id="body">Customers are getting an error at checkout since this morning. Can you please look at it ASAP?</textarea>
+    <button id="run">Triage</button>
+    <pre id="out" aria-live="polite"></pre>
+  </div>
+</main>
+<script>
+const RULES=[["spam",["you have won","lottery","crypto giveaway","click here","unsubscribe now"]],["billing",["invoice","payment","refund","charge","receipt","billing"]],["support",["error","bug","broken","not working","issue","help","crash"]],["meeting",["meeting","call","schedule","calendar","availability","zoom"]],["sales_lead",["pricing","quote","demo","interested","proposal","partnership"]]];
+const URGENT=["urgent","asap","today","immediately","down","outage","overdue","deadline"];
+const REPLIES={sales_lead:"Thanks for reaching out! Are you free for a 20-minute call this week?",support:"Thanks for reporting this. We're looking into it now and will update you shortly.",billing:"Thanks for your message about billing. I'll get back to you today.",meeting:"Thanks! Here's my availability — pick a slot that works for you.",other:"Thanks for your email — I'll get back to you soon.",spam:""};
+function triage(subject,body){const t=(subject+"\n"+body).toLowerCase();let c="other";for(const[k,w]of RULES)if(w.some(x=>t.includes(x))){c=k;break}
+const u=URGENT.some(x=>t.includes(x));const p=c==="spam"?"low":u?"high":["sales_lead","support","billing"].includes(c)?"medium":"low";
+const actions=body.split(/(?<=[.!?])\s+/).filter(s=>/\b(please|could you|can you|need)\b/i.test(s));
+return{category:c,priority:p,action_items:actions,draft_reply:REPLIES[c],engine:"rules (browser)"}}
+const run=()=>{document.getElementById("out").textContent=JSON.stringify(triage(subj.value,body.value),null,2)};
+document.getElementById("run").onclick=run;run();
+</script>
+</body>
+</html>
