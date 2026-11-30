@@ -367,7 +367,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="stats">
-    <div class="stat"><b>15</b><small>ENGINEERING PROJECTS</small></div>
+    <div class="stat"><b>16</b><small>ENGINEERING PROJECTS</small></div>
     <div class="stat"><b>2</b><small>RESEARCH PAPERS</small></div>
     <div class="stat"><b>3+</b><small>YEARS LEADING AN NGO</small></div>
     <div class="stat"><b>4</b><small>COMMUNITY PROJECTS DELIVERED</small></div>
@@ -565,6 +565,25 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
       </details>
       <ul class="tags"><li>RAG</li><li>Arabic NLP</li><li>Claude API</li><li>FastAPI</li></ul>
       <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/bilingual-rag-assistant" target="_blank" rel="noopener">View on GitHub →</a></p>
+    </article>
+
+    <article class="card project" data-tags="hardware ml">
+      <div class="p-top"><h3>edge-yolo-benchmark</h3><span class="chip done">Open source</span></div>
+      <p class="p-meta">Edge AI benchmarking for CPU / Raspberry&nbsp;Pi</p>
+      <p class="desc">
+        One command answers the deployment question behind RiverExtract: at which input size and precision does a detector still hit its frame budget on a Pi, and how much accuracy does that cost?
+      </p>
+      <details class="more">
+        <summary>Engineering detail</summary>
+        <ul>
+          <li>Measures mean / p50 / p95 latency, single-stream FPS, inference memory (tracemalloc) and mAP@0.5 for every input size &times; fp32 / fp16 / int8 combination.</li>
+          <li>Markdown report with an accuracy-vs-speed Pareto front and a "best trade-off within 95% of best mAP" pick; JSON export.</li>
+          <li>Runs offline on a seeded synthetic conveyor dataset with a mock detector; plugs in real YOLOv8 .pt / .onnx / .tflite weights via Ultralytics.</li>
+          <li>VOC all-point AP implemented and unit-tested from scratch; 26 pytest tests on GitHub Actions.</li>
+        </ul>
+      </details>
+      <ul class="tags"><li>Edge AI</li><li>YOLOv8</li><li>TFLite</li><li>Raspberry Pi</li><li>Python</li></ul>
+      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/edge-yolo-benchmark" target="_blank" rel="noopener">View on GitHub →</a></p>
     </article>
 
     <article class="card project" data-tags="ml software">
