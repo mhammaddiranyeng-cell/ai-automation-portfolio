@@ -367,7 +367,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="stats">
-    <div class="stat"><b>16</b><small>ENGINEERING PROJECTS</small></div>
+    <div class="stat"><b>17</b><small>ENGINEERING PROJECTS</small></div>
     <div class="stat"><b>2</b><small>RESEARCH PAPERS</small></div>
     <div class="stat"><b>3+</b><small>YEARS LEADING AN NGO</small></div>
     <div class="stat"><b>4</b><small>COMMUNITY PROJECTS DELIVERED</small></div>
@@ -584,6 +584,25 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
       </details>
       <ul class="tags"><li>Edge AI</li><li>YOLOv8</li><li>TFLite</li><li>Raspberry Pi</li><li>Python</li></ul>
       <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/edge-yolo-benchmark" target="_blank" rel="noopener">View on GitHub →</a></p>
+    </article>
+
+    <article class="card project" data-tags="hardware ml">
+      <div class="p-top"><h3>mqtt-iot-anomaly-detector</h3><span class="chip done">Open source</span></div>
+      <p class="p-meta">Streaming anomaly detection for MQTT / ESP32 sensor fleets</p>
+      <p class="desc">
+        Subscribes to plant telemetry over MQTT, runs three complementary detectors per sensor stream and publishes de-duplicated alerts back to the bus &mdash; catching spikes, drifts, stuck sensors and vibration bursts that a fixed threshold misses or floods.
+      </p>
+      <details class="more">
+        <summary>Engineering detail</summary>
+        <ul>
+          <li>Lagged, winsorized rolling z-score with a noise floor (no drift-chasing, no alarm lock-out), a stuck-sensor detector and a per-stream IsolationForest on detrended shape features.</li>
+          <li>Pure-Python IsolationForest scorer that reproduces sklearn&rsquo;s scores exactly without the per-call overhead, for one-message-at-a-time streaming.</li>
+          <li>Alert manager with severity, per-stream cooldown and MQTT / JSONL sinks; event-level scoring against labelled fault injection: 0.97 recall, 0.90 precision, 10.5&nbsp;s mean latency.</li>
+          <li>Runs offline with a simulated ESP32 fleet and an in-process MQTT broker; paho-mqtt bridge for Mosquitto and an ESP32 publisher sketch; 44 pytest tests on GitHub Actions.</li>
+        </ul>
+      </details>
+      <ul class="tags"><li>MQTT</li><li>ESP32</li><li>Anomaly detection</li><li>scikit-learn</li><li>Python</li></ul>
+      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/mqtt-iot-anomaly-detector" target="_blank" rel="noopener">View on GitHub →</a></p>
     </article>
 
     <article class="card project" data-tags="ml software">
