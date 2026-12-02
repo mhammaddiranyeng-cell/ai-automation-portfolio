@@ -295,6 +295,9 @@ details.more code{font-family:var(--mono); font-size:12px; color:var(--accent); 
 .slides .dots button[aria-current="true"]{background:var(--accent)}
 .slides .count{position:absolute; right:12px; bottom:9px; z-index:2; font-family:var(--mono);
   font-size:11px; color:#fff; letter-spacing:.06em}
+.stories{display:grid}
+.stories .story{grid-area:1/1; transition:opacity .6s ease}
+.stories .story[hidden]{display:block; visibility:hidden; opacity:0}
 .speak .kicker{margin-bottom:8px}
 .speak h3{margin:0 0 6px; font-family:var(--cond); font-size:clamp(1.4rem,2.6vw,1.8rem); line-height:1.15}
 .speak .event{color:var(--muted); margin:0 0 14px}
@@ -986,15 +989,19 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="card speak">
-    <div class="slides" id="slides" role="region" aria-roledescription="carousel" aria-label="Photos from the WeWorld localisation roundtable">
-      <img class="on" src="./assets/weworld-panel-1.jpg" alt="Mhammad Ali Dirany speaking on the Localisation in Practice panel at WeWorld's 20 years in Lebanon event" loading="lazy" style="object-position:48% 50%">
-      <img src="./assets/weworld-panel-2.jpg" alt="Mhammad addressing the audience with the panel speakers listed on the screen behind" loading="lazy" style="object-position:50% 50%">
-      <img src="./assets/weworld-panel-3.jpg" alt="Mhammad presenting NABA's perspective next to fellow panelists in front of the WeWorld banner" loading="lazy" style="object-position:42% 50%">
-      <img src="./assets/weworld-panel-4.jpg" alt="The four panelists of the localisation roundtable in front of a full audience" loading="lazy" style="object-position:45% 50%">
+    <div class="slides" id="slides" role="region" aria-roledescription="carousel" aria-label="Photos of NABA representing and hosting with WeWorld">
+      <img class="on" data-story="panel" src="./assets/weworld-panel-1.jpg" alt="Mhammad Ali Dirany speaking on the Localisation in Practice panel at WeWorld's 20 years in Lebanon event" loading="lazy" style="object-position:48% 50%">
+      <img data-story="panel" src="./assets/weworld-panel-2.jpg" alt="Mhammad addressing the audience with the panel speakers listed on the screen behind" loading="lazy" style="object-position:50% 50%">
+      <img data-story="panel" src="./assets/weworld-panel-3.jpg" alt="Mhammad presenting NABA's perspective next to fellow panelists in front of the WeWorld banner" loading="lazy" style="object-position:42% 50%">
+      <img data-story="panel" src="./assets/weworld-panel-4.jpg" alt="The four panelists of the localisation roundtable in front of a full audience" loading="lazy" style="object-position:45% 50%">
+      <img data-story="rdpp" src="./assets/rdpp-visit-1.jpg" alt="Mhammad with the visiting WeWorld RDPP and EU delegation, NABA's team and community members at NABA's centre" loading="lazy" style="object-position:52% 50%">
+      <img data-story="rdpp" src="./assets/rdpp-visit-2.jpg" alt="Mhammad welcoming the delegation on arrival" loading="lazy" style="object-position:60% 55%">
+      <img data-story="rdpp" src="./assets/rdpp-visit-3.jpg" alt="Mhammad presenting NABA's work to the seated EU and WeWorld visitors" loading="lazy" style="object-position:28% 50%">
       <div class="dots" role="group" aria-label="Choose photo"></div>
-      <span class="count" aria-hidden="true">01 / 04</span>
+      <span class="count" aria-hidden="true">01 / 07</span>
     </div>
-    <div>
+    <div class="stories" aria-live="polite">
+    <div class="story on" data-story="panel">
       <div class="kicker">Panelist · Representing NABA</div>
       <h3>Roundtable: Localisation in Practice</h3>
       <p class="event">WeWorld in Lebanon, 20 years of shared stories</p>
@@ -1007,6 +1014,21 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
             <b>Jad Abou Jaoude</b> (WeWorld).</li>
       </ul>
       <ul class="tags"><li>Public speaking</li><li>Localisation</li><li>NGO leadership</li><li>Partnerships</li></ul>
+    </div>
+    <div class="story" data-story="rdpp" hidden>
+      <div class="kicker">Host · Representing NABA</div>
+      <h3>Hosting the WeWorld RDPP &amp; EU delegation</h3>
+      <p class="event">A field visit to NABA with EU representatives, ambassadors and INGO founders</p>
+      <ul>
+        <li>I hosted a <b>WeWorld RDPP</b> delegation at NABA, with <b>EU representatives</b> including
+            <b>ambassadors</b>, and founders of international NGOs.</li>
+        <li>I welcomed the visitors, introduced NABA's team and programmes, and led the discussion about the
+            community's needs and NABA's work on the ground.</li>
+        <li>The visit gave a grassroots Bekaa organisation a direct conversation with the donors and partners who
+            shape funding for Lebanon.</li>
+      </ul>
+      <ul class="tags"><li>Donor relations</li><li>Hosting &amp; protocol</li><li>EU partners</li><li>NGO leadership</li></ul>
+    </div>
     </div>
   </div>
 </section>
@@ -1091,10 +1113,11 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   document.querySelectorAll('main section[id]').forEach(function(s){ spy.observe(s); });
 })();
 
-/* speaking slideshow: crossfades every 4.5 s, pauses on hover/focus, static if reduced motion */
+/* speaking slideshow (two stories, text follows the photo): crossfades every 4.5 s, pauses on hover/focus, static if reduced motion */
 (function(){
   var box = document.getElementById('slides'); if (!box) return;
   var imgs = box.querySelectorAll('img'), dots = box.querySelector('.dots'), count = box.querySelector('.count');
+  var stories = document.querySelectorAll('.speak .story');
   var i = 0, timer = null, reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function pad(n){ return (n < 10 ? '0' : '') + n; }
   function show(n){
@@ -1102,6 +1125,8 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     imgs.forEach(function(im, k){ im.classList.toggle('on', k === i); });
     dots.querySelectorAll('button').forEach(function(d, k){ d.setAttribute('aria-current', String(k === i)); });
     count.textContent = pad(i + 1) + ' / ' + pad(imgs.length);
+    var key = imgs[i].dataset.story;
+    stories.forEach(function(st){ st.hidden = st.dataset.story !== key; });
   }
   imgs.forEach(function(im, k){
     var b = document.createElement('button');
