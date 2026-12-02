@@ -367,7 +367,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="stats">
-    <div class="stat"><b>17</b><small>ENGINEERING PROJECTS</small></div>
+    <div class="stat"><b>18</b><small>ENGINEERING PROJECTS</small></div>
     <div class="stat"><b>2</b><small>RESEARCH PAPERS</small></div>
     <div class="stat"><b>3+</b><small>YEARS LEADING AN NGO</small></div>
     <div class="stat"><b>4</b><small>COMMUNITY PROJECTS DELIVERED</small></div>
@@ -603,6 +603,25 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
       </details>
       <ul class="tags"><li>MQTT</li><li>ESP32</li><li>Anomaly detection</li><li>scikit-learn</li><li>Python</li></ul>
       <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/mqtt-iot-anomaly-detector" target="_blank" rel="noopener">View on GitHub →</a></p>
+    </article>
+
+    <article class="card project" data-tags="ml software">
+      <div class="p-top"><h3>whisper-meeting-minutes</h3><span class="chip done">Open source</span></div>
+      <p class="p-meta">Bilingual (English / Arabic) meeting minutes from audio</p>
+      <p class="desc">
+        Turns a meeting recording into minutes a team can act on, with decisions, owners, real due dates, risks and open questions, even when the meeting switches between Levantine Arabic and English technical terms.
+      </p>
+      <details class="more">
+        <summary>Engineering detail</summary>
+        <ul>
+          <li>Local speech-to-text with faster-whisper (CPU, int8, VAD); also accepts timestamped text or JSON transcripts.</li>
+          <li>Claude (claude-opus-5-5) with a strict JSON-schema structured output; any refusal, truncation or network error falls back to the offline engine and the minutes record why.</li>
+          <li>Offline rules engine pairs a request (&ldquo;Karim, can you&hellip;?&rdquo; / &ldquo;فيك&hellip;؟&rdquo;) with the accepting reply to get the owner and deadline, and resolves &ldquo;by Friday&rdquo;, &ldquo;بكرا&rdquo; and &ldquo;الأسبوع الجاي&rdquo; to ISO dates.</li>
+          <li>Arabic normalisation, Markdown with RTL Arabic headings plus JSON output; 55 pytest tests on GitHub Actions.</li>
+        </ul>
+      </details>
+      <ul class="tags"><li>Whisper</li><li>Claude API</li><li>Arabic NLP</li><li>Speech-to-text</li><li>Python</li></ul>
+      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/whisper-meeting-minutes" target="_blank" rel="noopener">View on GitHub →</a></p>
     </article>
 
     <article class="card project" data-tags="ml software">
