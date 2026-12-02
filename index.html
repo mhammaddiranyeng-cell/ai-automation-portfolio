@@ -279,6 +279,29 @@ details.more code{font-family:var(--mono); font-size:12px; color:var(--accent); 
 .lead ul{margin:12px 0 0; padding-left:17px; color:var(--muted); font-size:14.1px; display:grid; gap:10px}
 .lead b{color:var(--text); font-weight:600}
 
+/* ---------- speaking: square photo slideshow ---------- */
+.speak{display:grid; grid-template-columns:minmax(0,400px) 1fr; gap:32px; align-items:center; margin-top:18px}
+@media(max-width:880px){ .speak{grid-template-columns:1fr} }
+.slides{position:relative; aspect-ratio:1/1; border:1px solid var(--line); border-radius:var(--r);
+  overflow:hidden; background:var(--surface-2)}
+.slides img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;
+  opacity:0; transform:scale(1.04); transition:opacity .9s ease, transform 5s ease; filter:saturate(.94)}
+.slides img.on{opacity:1; transform:scale(1)}
+.slides::after{content:""; position:absolute; inset:auto 0 0 0; height:64px; pointer-events:none;
+  background:linear-gradient(to top, rgba(0,0,0,.55), transparent)}
+.slides .dots{position:absolute; left:14px; bottom:12px; z-index:2; display:flex; gap:7px}
+.slides .dots button{width:22px; height:3px; padding:0; border:0; border-radius:2px; cursor:pointer;
+  background:rgba(255,255,255,.45)}
+.slides .dots button[aria-current="true"]{background:var(--accent)}
+.slides .count{position:absolute; right:12px; bottom:9px; z-index:2; font-family:var(--mono);
+  font-size:11px; color:#fff; letter-spacing:.06em}
+.speak .kicker{margin-bottom:8px}
+.speak h3{margin:0 0 6px; font-family:var(--cond); font-size:clamp(1.4rem,2.6vw,1.8rem); line-height:1.15}
+.speak .event{color:var(--muted); margin:0 0 14px}
+.speak ul:not(.tags){margin:0 0 16px; padding-left:17px; color:var(--muted); font-size:14.1px; display:grid; gap:9px}
+.speak b{color:var(--text); font-weight:600}
+@media(prefers-reduced-motion:reduce){ .slides img{transition:none; transform:none} }
+
 /* contact */
 .contact{border:1px solid var(--line); border-radius:var(--r); background:var(--surface); padding:52px 26px; text-align:center}
 .contact h2{margin:10px 0 12px}
@@ -961,6 +984,31 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
       </ul>
     </div>
   </div>
+
+  <div class="card speak">
+    <div class="slides" id="slides" role="region" aria-roledescription="carousel" aria-label="Photos from the WeWorld localisation roundtable">
+      <img class="on" src="./assets/weworld-panel-1.jpg" alt="Mhammad Ali Dirany speaking on the Localisation in Practice panel at WeWorld's 20 years in Lebanon event" loading="lazy" style="object-position:48% 50%">
+      <img src="./assets/weworld-panel-2.jpg" alt="Mhammad addressing the audience with the panel speakers listed on the screen behind" loading="lazy" style="object-position:50% 50%">
+      <img src="./assets/weworld-panel-3.jpg" alt="Mhammad presenting NABA's perspective next to fellow panelists in front of the WeWorld banner" loading="lazy" style="object-position:42% 50%">
+      <img src="./assets/weworld-panel-4.jpg" alt="The four panelists of the localisation roundtable in front of a full audience" loading="lazy" style="object-position:45% 50%">
+      <div class="dots" role="group" aria-label="Choose photo"></div>
+      <span class="count" aria-hidden="true">01 / 04</span>
+    </div>
+    <div>
+      <div class="kicker">Panelist · Representing NABA</div>
+      <h3>Roundtable: Localisation in Practice</h3>
+      <p class="event">WeWorld in Lebanon, 20 years of shared stories</p>
+      <ul>
+        <li>WeWorld invited NABA to join the roundtable at its 20th-anniversary event in Lebanon, and I spoke for
+            NABA as its <b>Vice President</b>.</li>
+        <li>I presented how a grassroots NGO in the Bekaa works in practice and discussed with the other panelists
+            what <b>localisation</b> means: local organisations leading the decisions, the programs and the funding.</li>
+        <li>The other panelists were <b>Maya Jalekh</b> (Ana Aqra), <b>Mohamad Shaaban</b> (Nawaya Network) and
+            <b>Jad Abou Jaoude</b> (WeWorld).</li>
+      </ul>
+      <ul class="tags"><li>Public speaking</li><li>Localisation</li><li>NGO leadership</li><li>Partnerships</li></ul>
+    </div>
+  </div>
 </section>
 
 <section id="contact" class="wrap reveal">
@@ -1041,6 +1089,32 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     });
   }, {rootMargin:'-45% 0px -50% 0px'});
   document.querySelectorAll('main section[id]').forEach(function(s){ spy.observe(s); });
+})();
+
+/* speaking slideshow: crossfades every 4.5 s, pauses on hover/focus, static if reduced motion */
+(function(){
+  var box = document.getElementById('slides'); if (!box) return;
+  var imgs = box.querySelectorAll('img'), dots = box.querySelector('.dots'), count = box.querySelector('.count');
+  var i = 0, timer = null, reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function show(n){
+    i = (n + imgs.length) % imgs.length;
+    imgs.forEach(function(im, k){ im.classList.toggle('on', k === i); });
+    dots.querySelectorAll('button').forEach(function(d, k){ d.setAttribute('aria-current', String(k === i)); });
+    count.textContent = pad(i + 1) + ' / ' + pad(imgs.length);
+  }
+  imgs.forEach(function(im, k){
+    var b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('aria-label', 'Photo ' + (k + 1));
+    b.addEventListener('click', function(){ show(k); start(); });
+    dots.appendChild(b);
+  });
+  function stop(){ clearInterval(timer); timer = null; }
+  function start(){ stop(); if (!reduce) timer = setInterval(function(){ show(i + 1); }, 4500); }
+  box.addEventListener('mouseenter', stop); box.addEventListener('mouseleave', start);
+  box.addEventListener('focusin', stop); box.addEventListener('focusout', start);
+  document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : start(); });
+  show(0); start();
 })();
 
 /* email triage demo (rules engine ported from the ai-email-triage repo) */
