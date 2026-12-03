@@ -393,7 +393,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="stats">
-    <div class="stat"><b>18</b><small>ENGINEERING PROJECTS</small></div>
+    <div class="stat"><b>19</b><small>ENGINEERING PROJECTS</small></div>
     <div class="stat"><b>2</b><small>RESEARCH PAPERS</small></div>
     <div class="stat"><b>3+</b><small>YEARS LEADING AN NGO</small></div>
     <div class="stat"><b>4</b><small>COMMUNITY PROJECTS DELIVERED</small></div>
@@ -648,6 +648,25 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
       </details>
       <ul class="tags"><li>Whisper</li><li>Claude API</li><li>Arabic NLP</li><li>Speech-to-text</li><li>Python</li></ul>
       <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/whisper-meeting-minutes" target="_blank" rel="noopener">View on GitHub →</a></p>
+    </article>
+
+    <article class="card project" data-tags="hardware software">
+      <div class="p-top"><h3>plc-ladder-to-python-sim</h3><span class="chip done">Open source</span></div>
+      <p class="p-meta">Ladder-logic parser, PLC scan-cycle simulator &amp; Python codegen</p>
+      <p class="desc">
+        Makes PLC logic testable with pytest before it reaches the panel: write rungs as text, simulate them scan by scan with real timer semantics, draw them as a ladder and compile them to plain Python for a Raspberry&nbsp;Pi or digital twin.
+      </p>
+      <details class="more">
+        <summary>Engineering detail</summary>
+        <ul>
+          <li>Recursive-descent parser for a one-line rung format (OUT, SET/RST, TON, TOF, TP, CTU, RES; Rockwell OTE/OTL/OTU aliases) with line-numbered errors.</li>
+          <li>Scan-cycle interpreter on a single memory image with IEC 61131-3 timer/counter semantics, deterministic to the millisecond; timed input scenarios produce change-trace tables.</li>
+          <li>ASCII ladder renderer (AND &rarr; series, OR &rarr; parallel branches, NOT pushed to NC contacts via De Morgan) and a linter for double coils, unreset latches and undefined timer members.</li>
+          <li>Code generator emits an import-free <code>scan(m, dt)</code> module that reuses the interpreter&rsquo;s block source; 3,000 random scans prove both agree. Pump seal-in, dry-run trip and RiverExtract-style diverter examples; 98 pytest tests on GitHub Actions.</li>
+        </ul>
+      </details>
+      <ul class="tags"><li>PLC</li><li>Ladder logic</li><li>IEC 61131-3</li><li>Industrial automation</li><li>Python</li></ul>
+      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/plc-ladder-to-python-sim" target="_blank" rel="noopener">View on GitHub →</a></p>
     </article>
 
     <article class="card project" data-tags="ml software">
