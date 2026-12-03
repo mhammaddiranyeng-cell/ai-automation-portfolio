@@ -437,7 +437,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
     </div>
 
     <h3 style="margin:0 0 4px">My answer: <a href="https://github.com/mhammaddiranyeng-cell/kemprobe" target="_blank" rel="noopener" style="color:var(--accent)">kemprobe</a></h3>
-    <p style="color:var(--muted); margin:6px 0 16px">An open-source (Apache-2.0) agent that probes TLS and SSH endpoints for ML-KEM, inventories full certificate chains and host keys, flags harvest-now-decrypt-later exposure and writes a prioritised migration plan with Claude. Live results from December 2026:</p>
+    <p style="color:var(--muted); margin:6px 0 16px">An open-source (Apache-2.0) agent that probes TLS, SSH, SMTP, MQTT, Modbus/TCP Security and OPC UA endpoints for post-quantum readiness, inventories full certificate chains and host keys, flags harvest-now-decrypt-later exposure and writes a prioritised migration plan with Claude. Live results from December 2026:</p>
     <div class="tblwrap">
       <table>
         <thead><tr><th>Endpoint</th><th>Post-quantum key exchange</th><th>Signature</th><th>Risk</th></tr></thead>
@@ -449,7 +449,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
         </tbody>
       </table>
     </div>
-    <p class="note">Even the leaders still sign with classical algorithms. Certificates are the next migration wave.</p>
+    <p class="note">Even the leaders still sign with classical algorithms. Industrial systems lag further: both public OPC UA reference servers I scanned offer only RSA/ECC security policies, an unencrypted endpoint and anonymous logins, while web, mail and a public MQTT broker already use ML-KEM.</p>
     <div class="cta" style="margin-top:0">
       <a class="btn primary" href="https://github.com/mhammaddiranyeng-cell/kemprobe" target="_blank" rel="noopener">View kemprobe on GitHub</a>
       <a class="btn" href="mailto:mhammad.dirany.eng@gmail.com?subject=PQC%20readiness">Talk to me about PQC</a>
@@ -596,10 +596,11 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
           <li>Hand-built TLS 1.3 ClientHello with an empty key_share forces a HelloRetryRequest, detecting X25519MLKEM768 without completing a handshake.</li>
           <li>Reads the SSH KEXINIT pre-auth to find mlkem768x25519 / sntrup761 key exchange and classical host keys; inventories the full served certificate chain.</li>
           <li>Risk model flags harvest-now-decrypt-later exposure; outputs JSON, CSV and Markdown; Claude or rule-based roadmap.</li>
-          <li>Tested against fake local TLS/SSH servers in CI; verified live on Cloudflare, Google and GitHub.</li>
+          <li>Industrial and IoT coverage: OPC UA endpoint discovery written directly in the binary protocol, MQTT over TLS, Modbus/TCP Security (port 802) and SMTP STARTTLS.</li>
+          <li>CI runs it against real local OpenSSL, mutual-TLS, SMTP and OPC UA servers; verified live on public web, mail, MQTT and OPC UA servers.</li>
         </ul>
       </details>
-      <ul class="tags"><li>PQC</li><li>ML-KEM</li><li>TLS 1.3</li><li>SSH</li><li>Claude</li></ul>
+      <ul class="tags"><li>PQC</li><li>ML-KEM</li><li>OPC UA</li><li>TLS 1.3</li><li>ICS/OT</li><li>Claude</li></ul>
       <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/kemprobe" target="_blank" rel="noopener">View on GitHub →</a></p>
     </article>
 
