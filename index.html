@@ -384,7 +384,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
       <p class="lede">
         I build applied AI that runs the whole way down: LLM agents and RAG at the top, computer vision on a
         Raspberry&nbsp;Pi in the middle, ladder logic and Modbus at the bottom. My YOLOv8 waste-sorting system is
-        now being deployed by the Chtoura municipality, and my <a href="#pqc" style="color:var(--accent)">PQC readiness scanner</a> helps teams prepare for quantum-safe encryption.
+        now being deployed by the Chtoura municipality, and my <a href="#pqc" style="color:var(--accent)">kemprobe</a> post-quantum scanner helps teams prepare for quantum-safe encryption.
       </p>
       <div class="cta">
         <a class="btn primary" href="mailto:mhammad.dirany.eng@gmail.com">Email me</a>
@@ -436,8 +436,8 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
       <div><b>Most organisations can't see their crypto</b><p>Chrome, Cloudflare and Google already use hybrid ML-KEM by default, but most banks, telecoms and government services have no inventory of where RSA and ECC are used. That inventory is step one of every migration plan.</p></div>
     </div>
 
-    <h3 style="margin:0 0 4px">My answer: <a href="https://github.com/mhammaddiranyeng-cell/pqc-readiness-scanner" target="_blank" rel="noopener" style="color:var(--accent)">pqc-readiness-scanner</a></h3>
-    <p style="color:var(--muted); margin:6px 0 16px">An open-source agent that probes TLS and SSH endpoints for ML-KEM, inventories certificate and host-key algorithms, flags harvest-now-decrypt-later exposure and writes a prioritised migration plan with Claude. Live results from December 2026:</p>
+    <h3 style="margin:0 0 4px">My answer: <a href="https://github.com/mhammaddiranyeng-cell/kemprobe" target="_blank" rel="noopener" style="color:var(--accent)">kemprobe</a></h3>
+    <p style="color:var(--muted); margin:6px 0 16px">An open-source (Apache-2.0) agent that probes TLS and SSH endpoints for ML-KEM, inventories full certificate chains and host keys, flags harvest-now-decrypt-later exposure and writes a prioritised migration plan with Claude. Live results from December 2026:</p>
     <div class="tblwrap">
       <table>
         <thead><tr><th>Endpoint</th><th>Post-quantum key exchange</th><th>Signature</th><th>Risk</th></tr></thead>
@@ -451,7 +451,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
     </div>
     <p class="note">Even the leaders still sign with classical algorithms. Certificates are the next migration wave.</p>
     <div class="cta" style="margin-top:0">
-      <a class="btn primary" href="https://github.com/mhammaddiranyeng-cell/pqc-readiness-scanner" target="_blank" rel="noopener">View the scanner on GitHub</a>
+      <a class="btn primary" href="https://github.com/mhammaddiranyeng-cell/kemprobe" target="_blank" rel="noopener">View kemprobe on GitHub</a>
       <a class="btn" href="mailto:mhammad.dirany.eng@gmail.com?subject=PQC%20readiness">Talk to me about PQC</a>
     </div>
   </div>
@@ -585,7 +585,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   <div class="projects" id="projgrid">
 
     <article class="card project" data-tags="ml software">
-      <div class="p-top"><h3>pqc-readiness-scanner</h3><span class="chip hot">New · Dec 2026</span></div>
+      <div class="p-top"><h3>kemprobe</h3><span class="chip hot">New · Dec 2026</span></div>
       <p class="p-meta">Post-quantum cryptography readiness agent</p>
       <p class="desc">
         Scans TLS and SSH endpoints for ML-KEM hybrid key exchange, inventories certificate and host-key algorithms, and produces a crypto inventory plus an AI-written PQC migration plan.
@@ -594,13 +594,13 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
         <summary>Engineering detail</summary>
         <ul>
           <li>Hand-built TLS 1.3 ClientHello with an empty key_share forces a HelloRetryRequest, detecting X25519MLKEM768 without completing a handshake.</li>
-          <li>Reads the SSH KEXINIT pre-auth to find mlkem768x25519 / sntrup761 key exchange and classical host keys.</li>
+          <li>Reads the SSH KEXINIT pre-auth to find mlkem768x25519 / sntrup761 key exchange and classical host keys; inventories the full served certificate chain.</li>
           <li>Risk model flags harvest-now-decrypt-later exposure; outputs JSON, CSV and Markdown; Claude or rule-based roadmap.</li>
           <li>Tested against fake local TLS/SSH servers in CI; verified live on Cloudflare, Google and GitHub.</li>
         </ul>
       </details>
       <ul class="tags"><li>PQC</li><li>ML-KEM</li><li>TLS 1.3</li><li>SSH</li><li>Claude</li></ul>
-      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/pqc-readiness-scanner" target="_blank" rel="noopener">View on GitHub →</a></p>
+      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/kemprobe" target="_blank" rel="noopener">View on GitHub →</a></p>
     </article>
 
     <article class="card project" data-tags="hardware ml">
