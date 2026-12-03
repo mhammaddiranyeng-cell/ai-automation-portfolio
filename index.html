@@ -393,7 +393,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="stats">
-    <div class="stat"><b>19</b><small>ENGINEERING PROJECTS</small></div>
+    <div class="stat"><b>20</b><small>ENGINEERING PROJECTS</small></div>
     <div class="stat"><b>2</b><small>RESEARCH PAPERS</small></div>
     <div class="stat"><b>3+</b><small>YEARS LEADING AN NGO</small></div>
     <div class="stat"><b>4</b><small>COMMUNITY PROJECTS DELIVERED</small></div>
@@ -554,6 +554,25 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
       </details>
       <ul class="tags"><li>PLC</li><li>ESP32</li><li>YOLOv8</li><li>MQTT</li><li>React PWA</li><li>Solar</li></ul>
       <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/RiverExtract" target="_blank" rel="noopener">View on GitHub →</a></p>
+    </article>
+
+    <article class="card project" data-tags="ml software">
+      <div class="p-top"><h3>pqc-readiness-scanner</h3><span class="chip done">Open source</span></div>
+      <p class="p-meta">Post-quantum cryptography readiness agent</p>
+      <p class="desc">
+        Scans TLS and SSH endpoints for ML-KEM hybrid key exchange, inventories certificate and host-key algorithms, and produces a crypto inventory plus an AI-written PQC migration plan.
+      </p>
+      <details class="more">
+        <summary>Engineering detail</summary>
+        <ul>
+          <li>Hand-built TLS 1.3 ClientHello with an empty key_share forces a HelloRetryRequest, detecting X25519MLKEM768 without completing a handshake.</li>
+          <li>Reads the SSH KEXINIT pre-auth to find mlkem768x25519 / sntrup761 key exchange and classical host keys.</li>
+          <li>Risk model flags harvest-now-decrypt-later exposure; outputs JSON, CSV and Markdown; Claude or rule-based roadmap.</li>
+          <li>Tested against fake local TLS/SSH servers in CI; verified live on Cloudflare, Google and GitHub.</li>
+        </ul>
+      </details>
+      <ul class="tags"><li>PQC</li><li>ML-KEM</li><li>TLS 1.3</li><li>SSH</li><li>Claude</li></ul>
+      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/pqc-readiness-scanner" target="_blank" rel="noopener">View on GitHub →</a></p>
     </article>
 
     <article class="card project" data-tags="ml software">
