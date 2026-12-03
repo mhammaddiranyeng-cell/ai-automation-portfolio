@@ -191,6 +191,22 @@ h1 em{font-style:normal; color:var(--accent)}
 .stat b{display:block; font-family:var(--cond); font-size:2rem; line-height:1; letter-spacing:-.03em; font-variant-numeric:tabular-nums}
 .stat small{font-family:var(--mono); font-size:11px; color:var(--faint); letter-spacing:.05em; display:block; margin-top:7px}
 
+
+/* ---------- PQC spotlight ---------- */
+.pqc{border:1px solid var(--accent-line); background:linear-gradient(180deg,var(--accent-soft),transparent 70%),var(--surface); border-radius:var(--r); padding:28px}
+.pqc .why{display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin:22px 0}
+@media(max-width:760px){ .pqc .why{grid-template-columns:1fr} .pqc{padding:20px} }
+.pqc .why div{border:1px solid var(--line); border-radius:var(--r); padding:16px; background:var(--surface)}
+.pqc .why b{display:block; font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin-bottom:6px}
+.pqc .why p{margin:0; color:var(--muted); font-size:.95rem}
+.pqc .tblwrap{overflow-x:auto}
+.pqc table{width:100%; border-collapse:collapse; font-family:var(--mono); font-size:12.5px; min-width:520px}
+.pqc th,.pqc td{border-bottom:1px solid var(--line); padding:9px 10px; text-align:left}
+.pqc th{color:var(--faint); font-weight:500; letter-spacing:.05em}
+.pqc .yes{color:#3fb950} .pqc .no{color:var(--accent)}
+.pqc .note{color:var(--faint); font-size:12px; margin:10px 0 18px}
+.chip.hot{background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
+
 /* ---------- sections ---------- */
 section{padding:66px 0; scroll-margin-top:74px}
 .sec-head{margin-bottom:34px; border-top:1px solid var(--line); padding-top:20px}
@@ -342,6 +358,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   <div class="wrap nav">
     <a class="brand" href="#top"><i></i>M. A. DIRANY</a>
     <nav id="navlinks">
+      <a href="#pqc">PQC</a>
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
@@ -363,11 +380,11 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
     <div>
       <span class="status"><i></i> Open to roles · Lebanon · GCC · Europe</span>
       <h1>Mhammad Ali<br /><em>Dirany</em></h1>
-      <p class="role">Junior AI Engineer · Computer &amp; Communications Engineer<br />LLM agents &amp; MCP · RAG · Edge computer vision · Industrial automation</p>
+      <p class="role">Junior AI Engineer · Computer &amp; Communications Engineer<br />LLM agents &amp; MCP · RAG · Post-quantum security · Edge computer vision · Industrial automation</p>
       <p class="lede">
         I build applied AI that runs the whole way down: LLM agents and RAG at the top, computer vision on a
         Raspberry&nbsp;Pi in the middle, ladder logic and Modbus at the bottom. My YOLOv8 waste-sorting system is
-        now being deployed by the Chtoura municipality.
+        now being deployed by the Chtoura municipality, and my <a href="#pqc" style="color:var(--accent)">PQC readiness scanner</a> helps teams prepare for quantum-safe encryption.
       </p>
       <div class="cta">
         <a class="btn primary" href="mailto:mhammad.dirany.eng@gmail.com">Email me</a>
@@ -397,6 +414,46 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
     <div class="stat"><b>2</b><small>RESEARCH PAPERS</small></div>
     <div class="stat"><b>3+</b><small>YEARS LEADING AN NGO</small></div>
     <div class="stat"><b>4</b><small>COMMUNITY PROJECTS DELIVERED</small></div>
+  </div>
+</section>
+
+<section id="pqc" class="wrap reveal">
+  <div class="sec-head">
+    <div class="kicker">Spotlight · Post-quantum security</div>
+    <h2>The encryption protecting banks and telecoms has an expiry date</h2>
+    <p>A large enough quantum computer will break RSA and elliptic-curve cryptography, which today protect almost all
+      internet traffic, payments and SIM/core-network links. Data stolen today can be decrypted once that happens, so
+      the migration has to start before the quantum computer exists. I built an open-source tool that shows each
+      organisation where it stands.</p>
+  </div>
+
+  <div class="pqc">
+    <h3 style="margin:0 0 4px">Why this matters right now</h3>
+    <div class="why">
+      <div><b>Harvest now, decrypt later</b><p>Attackers can record encrypted traffic today and read it in 10 years. Bank records, health data, contracts and state secrets must stay private far longer than that, so they are already at risk.</p></div>
+      <div><b>The standards are final</b><p>NIST published the post-quantum standards in August 2024: ML-KEM (FIPS 203) for key exchange and ML-DSA / SLH-DSA (FIPS 204/205) for signatures. Vendors and regulators now have something concrete to require.</p></div>
+      <div><b>Deadlines are here</b><p>NIST plans to deprecate RSA and ECC from 2030 and disallow them from 2035. The US CNSA 2.0 rules expect quantum-safe products from 2027, and the EU roadmap asks member states to begin migrating by the end of 2026 and protect critical infrastructure by 2030.</p></div>
+      <div><b>Most organisations can't see their crypto</b><p>Chrome, Cloudflare and Google already use hybrid ML-KEM by default, but most banks, telecoms and government services have no inventory of where RSA and ECC are used. That inventory is step one of every migration plan.</p></div>
+    </div>
+
+    <h3 style="margin:0 0 4px">My answer: <a href="https://github.com/mhammaddiranyeng-cell/pqc-readiness-scanner" target="_blank" rel="noopener" style="color:var(--accent)">pqc-readiness-scanner</a></h3>
+    <p style="color:var(--muted); margin:6px 0 16px">An open-source agent that probes TLS and SSH endpoints for ML-KEM, inventories certificate and host-key algorithms, flags harvest-now-decrypt-later exposure and writes a prioritised migration plan with Claude. Live results from December 2026:</p>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>Endpoint</th><th>Post-quantum key exchange</th><th>Signature</th><th>Risk</th></tr></thead>
+        <tbody>
+          <tr><td>cloudflare.com</td><td class="yes">✓ X25519MLKEM768</td><td>ECDSA P-256</td><td>medium</td></tr>
+          <tr><td>google.com</td><td class="yes">✓ X25519MLKEM768, MLKEM1024</td><td>ECDSA P-256</td><td>medium</td></tr>
+          <tr><td>github.com (SSH)</td><td class="yes">✓ mlkem768x25519-sha256</td><td>Ed25519 / ECDSA / RSA</td><td>medium</td></tr>
+          <tr><td>github.com (HTTPS)</td><td class="no">✗ none</td><td>ECDSA P-256</td><td class="no">high</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Even the leaders still sign with classical algorithms. Certificates are the next migration wave.</p>
+    <div class="cta" style="margin-top:0">
+      <a class="btn primary" href="https://github.com/mhammaddiranyeng-cell/pqc-readiness-scanner" target="_blank" rel="noopener">View the scanner on GitHub</a>
+      <a class="btn" href="mailto:mhammad.dirany.eng@gmail.com?subject=PQC%20readiness">Talk to me about PQC</a>
+    </div>
   </div>
 </section>
 
@@ -486,7 +543,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
       <h3>Networking</h3>
       <p>CCNA-certified: routing, switching, addressing and troubleshooting.</p>
       <ul class="tags">
-        <li>CCNA</li><li>Routing &amp; switching</li><li>VLANs</li><li>TCP/IP</li><li>Network design</li>
+        <li>CCNA</li><li>Routing &amp; switching</li><li>VLANs</li><li>TCP/IP</li><li>Network design</li><li>Post-quantum crypto (ML-KEM)</li><li>TLS 1.3 / SSH</li>
       </ul>
     </div>
     <div class="card">
@@ -514,7 +571,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   <div class="sec-head">
     <div class="kicker">Projects</div>
     <h2>Selected work</h2>
-    <p>Eight projects across automation, machine learning, research and product. Open any card for the engineering detail.</p>
+    <p>Projects across AI, security, automation, research and product. Open any card for the engineering detail.</p>
   </div>
 
   <div class="filters" role="group" aria-label="Filter projects">
@@ -526,6 +583,25 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="projects" id="projgrid">
+
+    <article class="card project" data-tags="ml software">
+      <div class="p-top"><h3>pqc-readiness-scanner</h3><span class="chip hot">New · Dec 2026</span></div>
+      <p class="p-meta">Post-quantum cryptography readiness agent</p>
+      <p class="desc">
+        Scans TLS and SSH endpoints for ML-KEM hybrid key exchange, inventories certificate and host-key algorithms, and produces a crypto inventory plus an AI-written PQC migration plan.
+      </p>
+      <details class="more">
+        <summary>Engineering detail</summary>
+        <ul>
+          <li>Hand-built TLS 1.3 ClientHello with an empty key_share forces a HelloRetryRequest, detecting X25519MLKEM768 without completing a handshake.</li>
+          <li>Reads the SSH KEXINIT pre-auth to find mlkem768x25519 / sntrup761 key exchange and classical host keys.</li>
+          <li>Risk model flags harvest-now-decrypt-later exposure; outputs JSON, CSV and Markdown; Claude or rule-based roadmap.</li>
+          <li>Tested against fake local TLS/SSH servers in CI; verified live on Cloudflare, Google and GitHub.</li>
+        </ul>
+      </details>
+      <ul class="tags"><li>PQC</li><li>ML-KEM</li><li>TLS 1.3</li><li>SSH</li><li>Claude</li></ul>
+      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/pqc-readiness-scanner" target="_blank" rel="noopener">View on GitHub →</a></p>
+    </article>
 
     <article class="card project" data-tags="hardware ml">
       <div class="p-top"><h3>RiverExtract</h3><span class="chip done">Senior design</span></div>
@@ -554,25 +630,6 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
       </details>
       <ul class="tags"><li>PLC</li><li>ESP32</li><li>YOLOv8</li><li>MQTT</li><li>React PWA</li><li>Solar</li></ul>
       <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/RiverExtract" target="_blank" rel="noopener">View on GitHub →</a></p>
-    </article>
-
-    <article class="card project" data-tags="ml software">
-      <div class="p-top"><h3>pqc-readiness-scanner</h3><span class="chip done">Open source</span></div>
-      <p class="p-meta">Post-quantum cryptography readiness agent</p>
-      <p class="desc">
-        Scans TLS and SSH endpoints for ML-KEM hybrid key exchange, inventories certificate and host-key algorithms, and produces a crypto inventory plus an AI-written PQC migration plan.
-      </p>
-      <details class="more">
-        <summary>Engineering detail</summary>
-        <ul>
-          <li>Hand-built TLS 1.3 ClientHello with an empty key_share forces a HelloRetryRequest, detecting X25519MLKEM768 without completing a handshake.</li>
-          <li>Reads the SSH KEXINIT pre-auth to find mlkem768x25519 / sntrup761 key exchange and classical host keys.</li>
-          <li>Risk model flags harvest-now-decrypt-later exposure; outputs JSON, CSV and Markdown; Claude or rule-based roadmap.</li>
-          <li>Tested against fake local TLS/SSH servers in CI; verified live on Cloudflare, Google and GitHub.</li>
-        </ul>
-      </details>
-      <ul class="tags"><li>PQC</li><li>ML-KEM</li><li>TLS 1.3</li><li>SSH</li><li>Claude</li></ul>
-      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/pqc-readiness-scanner" target="_blank" rel="noopener">View on GitHub →</a></p>
     </article>
 
     <article class="card project" data-tags="ml software">
