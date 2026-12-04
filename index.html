@@ -410,7 +410,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="stats">
-    <div class="stat"><b>20</b><small>ENGINEERING PROJECTS</small></div>
+    <div class="stat"><b>21</b><small>ENGINEERING PROJECTS</small></div>
     <div class="stat"><b>2</b><small>RESEARCH PAPERS</small></div>
     <div class="stat"><b>3+</b><small>YEARS LEADING AN NGO</small></div>
     <div class="stat"><b>4</b><small>COMMUNITY PROJECTS DELIVERED</small></div>
@@ -744,6 +744,25 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
       </details>
       <ul class="tags"><li>PLC</li><li>Ladder logic</li><li>IEC 61131-3</li><li>Industrial automation</li><li>Python</li></ul>
       <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/plc-ladder-to-python-sim" target="_blank" rel="noopener">View on GitHub →</a></p>
+    </article>
+
+    <article class="card project" data-tags="ml software">
+      <div class="p-top"><h3>llm-eval-harness</h3><span class="chip done">Open source</span></div>
+      <p class="p-meta">Unit tests and a CI quality gate for LLM apps</p>
+      <p class="desc">
+        Write test cases for a prompt, agent or RAG app in YAML, grade every answer with cheap deterministic checks and an LLM judge, and get an HTML report plus an exit code that fails the build when quality drops or a case regresses.
+      </p>
+      <details class="more">
+        <summary>Engineering detail</summary>
+        <ul>
+          <li>Eight pluggable graders (exact, contains, not_contains, regex, JSON keys/values, max_words, Arabic/English language ratio, LLM judge) with weighted partial-credit scores and a one-decorator API for custom graders.</li>
+          <li>Claude (claude-opus-5-5) as judge with a JSON-schema structured output and the answer fenced as data; any failure falls back to an explainable, Arabic-aware reference-overlap judge.</li>
+          <li>Runs fully offline with a mock model replaying canned answers; parallel runs, per-tag and per-grader pass rates, p50/p95 latency, token totals and baseline diffs that flag regressions.</li>
+          <li>Self-contained HTML (light/dark, RTL Arabic, failures filter), Markdown for PR summaries and JSON; ships a 12-case bilingual industrial-support suite covering safety and prompt injection; 47 pytest tests on GitHub Actions.</li>
+        </ul>
+      </details>
+      <ul class="tags"><li>LLM evaluation</li><li>Claude API</li><li>LLM-as-judge</li><li>CI/CD</li><li>Python</li></ul>
+      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/llm-eval-harness" target="_blank" rel="noopener">View on GitHub →</a></p>
     </article>
 
     <article class="card project" data-tags="ml software">
