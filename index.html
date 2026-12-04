@@ -595,7 +595,8 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
         <ul>
           <li>Hand-built TLS 1.3 ClientHello with an empty key_share forces a HelloRetryRequest, detecting X25519MLKEM768 without completing a handshake.</li>
           <li>Reads the SSH KEXINIT pre-auth to find mlkem768x25519 / sntrup761 key exchange and classical host keys; inventories the full served certificate chain.</li>
-          <li>Risk model flags harvest-now-decrypt-later exposure; outputs JSON, CSV and Markdown; Claude or rule-based roadmap.</li>
+          <li>Risk model flags harvest-now-decrypt-later exposure; exports a CycloneDX 1.6 CBOM (schema-validated) plus JSON/CSV/Markdown; Claude or rule-based roadmap.</li>
+          <li>Ships as a reusable GitHub Action with a fail-on gate for CI and scheduled scans.</li>
           <li>Industrial and IoT coverage: OPC UA endpoint discovery written directly in the binary protocol, MQTT over TLS, Modbus/TCP Security (port 802) and SMTP STARTTLS.</li>
           <li>CI runs it against real local OpenSSL, mutual-TLS, SMTP and OPC UA servers; verified live on public web, mail, MQTT and OPC UA servers.</li>
         </ul>
