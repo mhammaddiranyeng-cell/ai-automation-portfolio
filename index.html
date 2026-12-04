@@ -450,6 +450,16 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
       </table>
     </div>
     <p class="note">Even the leaders still sign with classical algorithms. Industrial systems lag further: both public OPC UA reference servers I scanned offer only RSA/ECC security policies, an unencrypted endpoint and anonymous logins, while web, mail and a public MQTT broker already use ML-KEM.</p>
+    <h3 style="margin:22px 0 4px">Research: how quantum-safe is the Lebanese web?</h3>
+    <p style="color:var(--muted); margin:6px 0 14px">I used kemprobe to measure 1,103 Lebanese (<code>.lb</code>) websites in December 2026 and compared them with the world's top 1,000 sites. Only totals are published, and no organisation is named.</p>
+    <div class="stats" style="margin:0 0 10px">
+      <div class="stat"><b>54%</b><small>OF .LB SITES USE ML-KEM</small></div>
+      <div class="stat"><b>55%</b><small>OF THOSE GET IT VIA CLOUDFLARE</small></div>
+      <div class="stat"><b>35%</b><small>LEBANON WITHOUT CLOUDFLARE</small></div>
+      <div class="stat"><b>57%</b><small>GLOBAL TOP 1,000, SAME MEASURE</small></div>
+    </div>
+    <p class="note">Government sites: 50%. Universities: 47%. All certificates are still classical (RSA/ECDSA).
+      <a href="https://github.com/mhammaddiranyeng-cell/kemprobe/blob/main/studies/lebanon-2026-12/README.md" target="_blank" rel="noopener" style="color:var(--accent)">Method, validation and Arabic summary →</a></p>
     <div class="cta" style="margin-top:0">
       <a class="btn primary" href="https://github.com/mhammaddiranyeng-cell/kemprobe" target="_blank" rel="noopener">View kemprobe on GitHub</a>
       <a class="btn" href="mailto:mhammad.dirany.eng@gmail.com?subject=PQC%20readiness">Talk to me about PQC</a>
