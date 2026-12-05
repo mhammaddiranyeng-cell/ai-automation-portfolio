@@ -410,7 +410,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="stats">
-    <div class="stat"><b>21</b><small>ENGINEERING PROJECTS</small></div>
+    <div class="stat"><b>22</b><small>ENGINEERING PROJECTS</small></div>
     <div class="stat"><b>2</b><small>RESEARCH PAPERS</small></div>
     <div class="stat"><b>3+</b><small>YEARS LEADING AN NGO</small></div>
     <div class="stat"><b>4</b><small>COMMUNITY PROJECTS DELIVERED</small></div>
@@ -774,6 +774,25 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
       </details>
       <ul class="tags"><li>LLM evaluation</li><li>Claude API</li><li>LLM-as-judge</li><li>CI/CD</li><li>Python</li></ul>
       <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/llm-eval-harness" target="_blank" rel="noopener">View on GitHub →</a></p>
+    </article>
+
+    <article class="card project" data-tags="hardware software">
+      <div class="p-top"><h3>network-config-auditor</h3><span class="chip done">Open source</span></div>
+      <p class="p-meta">Security audit for Cisco IOS configs with a CI gate</p>
+      <p class="desc">
+        Point it at a folder of running-configs and it finds the misconfigurations that get networks breached (telnet on VTY, missing management ACLs, public/private SNMP communities, plaintext passwords, unused ports left up), points to the exact line, scores each device and proposes the fix, fully offline.
+      </p>
+      <details class="more">
+        <summary>Engineering detail</summary>
+        <ul>
+          <li>Dependency-free, indentation-aware IOS parser that keeps line numbers for every block and skips the text inside multi-line <code>banner ^C</code> sections, so findings point to the exact line.</li>
+          <li>15 rules for the management plane, SNMP, credentials, layer 2 and logging, each a ten-line function registered with a <code>@rule</code> decorator. Secrets are masked before they reach any report or LLM.</li>
+          <li>Each device gets a 100-point score and an A&ndash;F grade. Output is text, Markdown, JSON or SARIF&nbsp;2.1.0 for GitHub code scanning; <code>--fail-on high</code> turns it into a CI gate for config-backup repos.</li>
+          <li>Optional Claude (claude-opus-5-5) fix plans built from masked findings only, with an offline explainer for air-gapped OT sites. Sample configs include an industrial cell switch (PLC/HMI/RPi). 53 pytest tests on GitHub Actions.</li>
+        </ul>
+      </details>
+      <ul class="tags"><li>Network security</li><li>Cisco IOS</li><li>CCNA</li><li>ICS/OT</li><li>Python</li></ul>
+      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/network-config-auditor" target="_blank" rel="noopener">View on GitHub →</a></p>
     </article>
 
     <article class="card project" data-tags="ml software">
