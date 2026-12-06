@@ -410,7 +410,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="stats">
-    <div class="stat"><b>22</b><small>ENGINEERING PROJECTS</small></div>
+    <div class="stat"><b>23</b><small>ENGINEERING PROJECTS</small></div>
     <div class="stat"><b>2</b><small>RESEARCH PAPERS</small></div>
     <div class="stat"><b>3+</b><small>YEARS LEADING AN NGO</small></div>
     <div class="stat"><b>4</b><small>COMMUNITY PROJECTS DELIVERED</small></div>
@@ -793,6 +793,25 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
       </details>
       <ul class="tags"><li>Network security</li><li>Cisco IOS</li><li>CCNA</li><li>ICS/OT</li><li>Python</li></ul>
       <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/network-config-auditor" target="_blank" rel="noopener">View on GitHub →</a></p>
+    </article>
+
+    <article class="card project" data-tags="hardware ml">
+      <div class="p-top"><h3>sign-language-lstm-lite</h3><span class="chip done">Open source</span></div>
+      <p class="p-meta">MediaPipe hand landmarks &rarr; LSTM sign recogniser for the edge</p>
+      <p class="desc">
+        An end-to-end gesture and sign recognition pipeline sized for a Raspberry&nbsp;Pi. It takes raw MediaPipe landmark sequences, runs a debounced real-time recogniser and exports the model for edge deployment. It runs fully offline with no webcam, no dataset download and no GPU.
+      </p>
+      <details class="more">
+        <summary>Engineering detail</summary>
+        <ul>
+          <li>Parametric 21-point hand model in MediaPipe landmark order generates six randomised gesture classes (position, scale, 3-D rotation, speed, left/right hand, sensor noise, dropped frames).</li>
+          <li>Features are invariant to hand position and camera distance (wrist-relative, palm-normalised) plus a separate wrist-trajectory channel, so motion signs like circles and pushes are not erased; lost frames are interpolated.</li>
+          <li>33k-parameter unidirectional LSTM with temporal-crop augmentation; a gap-aware sliding-window recogniser with confidence voting recognised 180/180 signs across 30 random live streams with one spurious event.</li>
+          <li>TorchScript, dynamic int8, ONNX and TFLite (AI Edge Torch) export with a model card and single-thread CPU benchmark: 0.87&nbsp;ms per window. Optional webcam recorder and live mode; 35 pytest tests on GitHub Actions.</li>
+        </ul>
+      </details>
+      <ul class="tags"><li>MediaPipe</li><li>LSTM</li><li>PyTorch</li><li>TFLite</li><li>Edge AI</li></ul>
+      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/sign-language-lstm-lite" target="_blank" rel="noopener">View on GitHub →</a></p>
     </article>
 
     <article class="card project" data-tags="ml software">
