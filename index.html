@@ -410,7 +410,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="stats">
-    <div class="stat"><b>23</b><small>ENGINEERING PROJECTS</small></div>
+    <div class="stat"><b>24</b><small>ENGINEERING PROJECTS</small></div>
     <div class="stat"><b>2</b><small>RESEARCH PAPERS</small></div>
     <div class="stat"><b>3+</b><small>YEARS LEADING AN NGO</small></div>
     <div class="stat"><b>4</b><small>COMMUNITY PROJECTS DELIVERED</small></div>
@@ -812,6 +812,25 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
       </details>
       <ul class="tags"><li>MediaPipe</li><li>LSTM</li><li>PyTorch</li><li>TFLite</li><li>Edge AI</li></ul>
       <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/sign-language-lstm-lite" target="_blank" rel="noopener">View on GitHub →</a></p>
+    </article>
+
+    <article class="card project" data-tags="ml software">
+      <div class="p-top"><h3>agent-tool-sandbox</h3><span class="chip done">Open source</span></div>
+      <p class="p-meta">Tool-calling LLM agent with an approval gate and a tamper-evident audit log</p>
+      <p class="desc">
+        A small reference agent loop that puts a permission gate in front of every tool call and records each request, decision and result in an action log that shows if anyone edits it. It uses Claude tool use when an API key is set and a deterministic offline model otherwise.
+      </p>
+      <details class="more">
+        <summary>Engineering detail</summary>
+        <ul>
+          <li>Tools are graded safe, risky or blocked. A fixed decision order applies: unknown tool, blocked, deny rules, safe, risky-call budget, glob allow rules (e.g. <code>allow:write_file:path=notes/*</code>), then a human, auto or deny approver.</li>
+          <li>Blocked tools are hidden from the model and stay denied even in auto-approve mode. Denials go back to the model as <code>is_error</code> tool results, so the run carries on instead of crashing.</li>
+          <li>File tools are confined to a workspace folder: <code>..</code>, absolute paths and symlinks pointing outside are rejected, and the calculator parses expressions with Python's AST instead of <code>eval</code>.</li>
+          <li>The JSONL action log stores each entry's SHA-256 together with the previous entry's hash, so <code>verify</code> finds the exact line that was edited or deleted. 53 pytest tests (including a fake Claude client) run on GitHub Actions.</li>
+        </ul>
+      </details>
+      <ul class="tags"><li>LLM Agents</li><li>Claude API</li><li>Tool Calling</li><li>AI Safety</li><li>Python</li></ul>
+      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/agent-tool-sandbox" target="_blank" rel="noopener">View on GitHub →</a></p>
     </article>
 
     <article class="card project" data-tags="ml software">
