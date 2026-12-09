@@ -410,7 +410,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="stats">
-    <div class="stat"><b>24</b><small>ENGINEERING PROJECTS</small></div>
+    <div class="stat"><b>25</b><small>ENGINEERING PROJECTS</small></div>
     <div class="stat"><b>2</b><small>RESEARCH PAPERS</small></div>
     <div class="stat"><b>3+</b><small>YEARS LEADING AN NGO</small></div>
     <div class="stat"><b>4</b><small>COMMUNITY PROJECTS DELIVERED</small></div>
@@ -831,6 +831,25 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
       </details>
       <ul class="tags"><li>LLM Agents</li><li>Claude API</li><li>Tool Calling</li><li>AI Safety</li><li>Python</li></ul>
       <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/agent-tool-sandbox" target="_blank" rel="noopener">View on GitHub →</a></p>
+    </article>
+
+    <article class="card project" data-tags="ml software">
+      <div class="p-top"><h3>arabic-text-normalizer</h3><span class="chip done">Open source</span></div>
+      <p class="p-meta">Arabic text normalisation, tokenisation and light stemming for NLP, search and RAG</p>
+      <p class="desc">
+        A pip-installable library with no dependencies that turns messy real-world Arabic (diacritics, hamza variants, Persian keyboard letters, PDF ligatures, invisible bidi marks, Arabic-Indic digits, mixed Arabic/English/Arabizi) into consistent text for embeddings, classifiers and search indexes. On the bundled noisy corpus it cuts the vocabulary from 972 to 184 word types.
+      </p>
+      <details class="more">
+        <summary>Engineering detail</summary>
+        <ul>
+          <li>Three presets (<code>display</code>, <code>ml</code>, <code>search</code>) over a switchable pipeline. Deletions compile to one regex and substitutions to one lookup table, about 3&times; faster than <code>str.translate</code>. A test checks the result is identical to running each step separately, and <code>explain()</code> shows which step changed what.</li>
+          <li>Elongation is collapsed before and after letters are unified, so <code>مسؤؤؤؤول</code> becomes <code>مسوول</code> and not <code>مسول</code>, while real doubled letters such as <code>ممكن</code> are kept.</li>
+          <li>Typed tokenizer with character offsets (URLs, emails, hashtags, Arabic decimals). It labels Arabizi such as <code>7abibi</code> while ignoring product names like <code>YOLOv8</code>. Clitic splitting only touches article-anchored prefixes (<code>وبالمدرسة &rarr; و ب ال مدرسة</code>), and a Light10 stemmer is included.</li>
+          <li>Reproducible benchmark on bundled data: 12 kinds of synthetic noise are 100% recovered by the <code>search</code> preset, and spelling-variant recall goes from 0% (raw) to 90% (with stemming), with known false merges such as سأل/سال reported. 126 pytest tests run on GitHub Actions.</li>
+        </ul>
+      </details>
+      <ul class="tags"><li>Arabic NLP</li><li>Python</li><li>Tokenization</li><li>Search / RAG</li><li>Unicode</li></ul>
+      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/arabic-text-normalizer" target="_blank" rel="noopener">View on GitHub →</a></p>
     </article>
 
     <article class="card project" data-tags="ml software">
