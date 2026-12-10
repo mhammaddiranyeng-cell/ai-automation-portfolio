@@ -410,7 +410,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="stats">
-    <div class="stat"><b>25</b><small>ENGINEERING PROJECTS</small></div>
+    <div class="stat"><b>26</b><small>ENGINEERING PROJECTS</small></div>
     <div class="stat"><b>2</b><small>RESEARCH PAPERS</small></div>
     <div class="stat"><b>3+</b><small>YEARS LEADING AN NGO</small></div>
     <div class="stat"><b>4</b><small>COMMUNITY PROJECTS DELIVERED</small></div>
@@ -850,6 +850,25 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
       </details>
       <ul class="tags"><li>Arabic NLP</li><li>Python</li><li>Tokenization</li><li>Search / RAG</li><li>Unicode</li></ul>
       <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/arabic-text-normalizer" target="_blank" rel="noopener">View on GitHub →</a></p>
+    </article>
+
+    <article class="card project" data-tags="hardware ml">
+      <div class="p-top"><h3>vibration-fault-diagnosis</h3><span class="chip done">Open source</span></div>
+      <p class="p-meta">Predictive maintenance for motors and pumps from a single accelerometer</p>
+      <p class="desc">
+        A condition-monitoring tool that diagnoses imbalance, misalignment, looseness and outer-race, inner-race and ball bearing defects from a vibration record. It grades severity against ISO&nbsp;10816-3 and writes a maintenance work order. It catches early bearing damage that overall velocity readings miss, and it runs fully offline using a physics-based simulator.
+      </p>
+      <details class="more">
+        <summary>Engineering detail</summary>
+        <ul>
+          <li>The envelope pipeline picks the most impulsive band (a lightweight kurtogram), band-passes it, demodulates with the Hilbert transform and measures BPFO, BPFI and 2&times;BSF harmonics in dB above the noise floor. It takes the median of the harmonics, so one coincidental line cannot trigger a false bearing call.</li>
+          <li>The motor's true running speed is read from the 1&times; peak (zero-padded FFT with a parabolic fit) instead of the nameplate. This fixes &plusmn;3&nbsp;% speed errors and lifted hard-scenario accuracy from 68&nbsp;% to 89&nbsp;% for the rules and from 79&nbsp;% to 94&nbsp;% for the random forest.</li>
+          <li>22 features measured in orders of running speed let the model generalise to speeds it never saw: it trains at 900&ndash;1800&nbsp;rpm and tests at 2000&ndash;3600&nbsp;rpm. Explainable analyst rules give the diagnosis with its evidence, and the random forest gives a second opinion.</li>
+          <li>The simulator models velocity-scaled shaft faults, bearing impacts that ring a structural resonance with slip jitter, load-zone and cage modulation, and 100&nbsp;Hz electrical interference. Work orders are written by Claude or by an offline template. 84 pytest tests run on GitHub Actions.</li>
+        </ul>
+      </details>
+      <ul class="tags"><li>Signal Processing</li><li>Predictive Maintenance</li><li>scikit-learn</li><li>Industrial IoT</li><li>Python</li></ul>
+      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/vibration-fault-diagnosis" target="_blank" rel="noopener">View on GitHub →</a></p>
     </article>
 
     <article class="card project" data-tags="ml software">
