@@ -410,7 +410,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="stats">
-    <div class="stat"><b>26</b><small>ENGINEERING PROJECTS</small></div>
+    <div class="stat"><b>27</b><small>ENGINEERING PROJECTS</small></div>
     <div class="stat"><b>2</b><small>RESEARCH PAPERS</small></div>
     <div class="stat"><b>3+</b><small>YEARS LEADING AN NGO</small></div>
     <div class="stat"><b>4</b><small>COMMUNITY PROJECTS DELIVERED</small></div>
@@ -869,6 +869,25 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
       </details>
       <ul class="tags"><li>Signal Processing</li><li>Predictive Maintenance</li><li>scikit-learn</li><li>Industrial IoT</li><li>Python</li></ul>
       <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/vibration-fault-diagnosis" target="_blank" rel="noopener">View on GitHub →</a></p>
+    </article>
+
+    <article class="card project" data-tags="hardware software">
+      <div class="p-top"><h3>ics-asset-inventory</h3><span class="chip done">Open source</span></div>
+      <p class="p-meta">Passive ICS/OT asset inventory from Modbus/TCP packet captures</p>
+      <p class="desc">
+        Listens instead of scanning: give it a pcap from a mirror port and it lists every Modbus device, who reads and who writes, the unit IDs behind each gateway and the registers in use, then flags reconnaissance and tampering, without sending a single packet to fragile PLCs.
+      </p>
+      <details class="more">
+        <summary>Engineering detail</summary>
+        <ul>
+          <li>Zero-dependency libpcap/pcapng reader (both byte orders, nanosecond and <code>if_tsresol</code> timestamps, truncated files) and an Ethernet/VLAN/SLL/IPv4/IPv6/TCP decoder built on <code>struct</code>.</li>
+          <li>Per-flow MBAP reassembly (several ADUs per segment or one ADU split across segments) and request/response matching by transaction ID for latency, exceptions and unanswered requests.</li>
+          <li>Passive fingerprinting from FC&nbsp;43/14 and FC&nbsp;17 replies, gateway-aware unit IDs and an observed register map per server, unit and table, with read-vs-write ratios per conversation.</li>
+          <li>OT rule engine (Force Listen Only, unit-ID sweeps, port-502 discovery, vendor function codes, multiple or non-allowlisted writers) with Markdown/JSON/CSV reports, a Mermaid communication map and a <code>--fail-on</code> CI gate; synthetic plant + attacker captures and 28 pytest tests on GitHub Actions.</li>
+        </ul>
+      </details>
+      <ul class="tags"><li>ICS/OT security</li><li>Modbus/TCP</li><li>pcap</li><li>Asset inventory</li><li>Python</li></ul>
+      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/ics-asset-inventory" target="_blank" rel="noopener">View on GitHub →</a></p>
     </article>
 
     <article class="card project" data-tags="ml software">
