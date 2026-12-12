@@ -410,7 +410,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="stats">
-    <div class="stat"><b>27</b><small>ENGINEERING PROJECTS</small></div>
+    <div class="stat"><b>28</b><small>ENGINEERING PROJECTS</small></div>
     <div class="stat"><b>2</b><small>RESEARCH PAPERS</small></div>
     <div class="stat"><b>3+</b><small>YEARS LEADING AN NGO</small></div>
     <div class="stat"><b>4</b><small>COMMUNITY PROJECTS DELIVERED</small></div>
@@ -888,6 +888,25 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
       </details>
       <ul class="tags"><li>ICS/OT security</li><li>Modbus/TCP</li><li>pcap</li><li>Asset inventory</li><li>Python</li></ul>
       <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/ics-asset-inventory" target="_blank" rel="noopener">View on GitHub →</a></p>
+    </article>
+
+    <article class="card project" data-tags="hardware ml">
+      <div class="p-top"><h3>conveyor-tracker-counter</h3><span class="chip done">Open source</span></div>
+      <p class="p-meta">From YOLO boxes to accurate counts and well-timed PLC ejector pulses</p>
+      <p class="desc">
+        The layer between a detector and a sorting line: it tracks objects across frames, counts each one once at a virtual line and works out when to fire the air-jet downstream. It handles missed frames, flickering labels and objects that enter half-visible at the edge, and it sends Modbus RTU coil commands to the PLC.
+      </p>
+      <details class="more">
+        <summary>Engineering detail</summary>
+        <ul>
+          <li>Numpy tracker with constant-velocity prediction, two-stage matching (IoU, then centre distance for fast belts or low FPS), coasting through missed detections and a confidence-weighted class vote.</li>
+          <li>Least-squares belt-speed fit that ignores edge-clipped boxes, and an overshoot correction past the counting line, brought mean ejector timing error from 90&nbsp;ms to 15&nbsp;ms (valve pulse is 80&nbsp;ms).</li>
+          <li>Ejector scheduler that allows for inference latency and valve response time and flags infeasible layouts, with Modbus RTU FC05 frames and CRC-16 checked against the example in the spec.</li>
+          <li>Synthetic belt and noisy-detector simulator with ground truth: 100% count accuracy up to 30% missed detections, about 1&nbsp;ms per frame. Includes a CLI, a YOLOv8-to-JSONL adapter and 32 pytest tests on GitHub Actions.</li>
+        </ul>
+      </details>
+      <ul class="tags"><li>Object tracking</li><li>YOLOv8</li><li>Edge AI</li><li>Modbus RTU</li><li>Python</li></ul>
+      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/conveyor-tracker-counter" target="_blank" rel="noopener">View on GitHub →</a></p>
     </article>
 
     <article class="card project" data-tags="ml software">
