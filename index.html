@@ -410,7 +410,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="stats">
-    <div class="stat"><b>28</b><small>ENGINEERING PROJECTS</small></div>
+    <div class="stat"><b>29</b><small>ENGINEERING PROJECTS</small></div>
     <div class="stat"><b>2</b><small>RESEARCH PAPERS</small></div>
     <div class="stat"><b>3+</b><small>YEARS LEADING AN NGO</small></div>
     <div class="stat"><b>4</b><small>COMMUNITY PROJECTS DELIVERED</small></div>
@@ -907,6 +907,25 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
       </details>
       <ul class="tags"><li>Object tracking</li><li>YOLOv8</li><li>Edge AI</li><li>Modbus RTU</li><li>Python</li></ul>
       <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/conveyor-tracker-counter" target="_blank" rel="noopener">View on GitHub →</a></p>
+    </article>
+
+    <article class="card project" data-tags="hardware software">
+      <div class="p-top"><h3>alarm-flood-analyzer</h3><span class="chip done">Open source</span></div>
+      <p class="p-meta">ISA-18.2 / EEMUA 191 alarm-management analytics for SCADA and PLC alarm logs</p>
+      <p class="desc">
+        Takes the alarm journal an HMI exports as CSV and scores it the way an alarm-management engineer would: alarm load, floods and the alarm that started each one, nuisance alarms, and alarms that always follow another. It ends with a ranked rationalisation plan the controls team can act on.
+      </p>
+      <details class="more">
+        <summary>Engineering detail</summary>
+        <ul>
+          <li>Pairs ACTIVE / ACK / RTN rows into activations from real exports, accepting common state, priority and timestamp formats and ignoring re-announced alarms.</li>
+          <li>KPI scorecard against ISA-18.2 and EEMUA 191: average rate per operator, a sliding-window 10-minute peak that does not split bursts at bucket edges, time in flood, bad-actor share and priority mix.</li>
+          <li>Flood episodes with start/stop hysteresis and the first-out alarm; chattering, fleeting and stale detection; consequential-pair mining (support, confidence, median lag) to find state-based suppression candidates.</li>
+          <li>Optional Claude briefing for shift supervisors built from computed facts only (never the raw log), with a deterministic offline fallback. Synthetic 48-hour waste-sorting-line journal with planted faults; 27 pytest tests on GitHub Actions.</li>
+        </ul>
+      </details>
+      <ul class="tags"><li>Alarm management</li><li>ISA-18.2</li><li>SCADA</li><li>PLC</li><li>Claude</li><li>Python</li></ul>
+      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/alarm-flood-analyzer" target="_blank" rel="noopener">View on GitHub →</a></p>
     </article>
 
     <article class="card project" data-tags="ml software">
