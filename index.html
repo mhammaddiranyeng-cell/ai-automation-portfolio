@@ -410,7 +410,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="stats">
-    <div class="stat"><b>29</b><small>ENGINEERING PROJECTS</small></div>
+    <div class="stat"><b>30</b><small>ENGINEERING PROJECTS</small></div>
     <div class="stat"><b>2</b><small>RESEARCH PAPERS</small></div>
     <div class="stat"><b>3+</b><small>YEARS LEADING AN NGO</small></div>
     <div class="stat"><b>4</b><small>COMMUNITY PROJECTS DELIVERED</small></div>
@@ -926,6 +926,25 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
       </details>
       <ul class="tags"><li>Alarm management</li><li>ISA-18.2</li><li>SCADA</li><li>PLC</li><li>Claude</li><li>Python</li></ul>
       <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/alarm-flood-analyzer" target="_blank" rel="noopener">View on GitHub →</a></p>
+    </article>
+
+    <article class="card project" data-tags="hardware software">
+      <div class="p-top"><h3>pid-autotune-sim</h3><span class="chip done">Open source</span></div>
+      <p class="p-meta">Relay-feedback PID autotuning and tuning-rule comparison for process loops</p>
+      <p class="desc">
+        Reproduces the "autotune" workflow of an industrial controller in software: a relay test finds the loop's ultimate gain and period, a step test fits a FOPDT model, and each classic tuning rule is then tried in closed loop on flow, level, heat-exchanger and oven models. The result is a report saying which rule to commission with, and why.
+      </p>
+      <details class="more">
+        <summary>Engineering detail</summary>
+        <ul>
+          <li>Åström–Hägglund relay experiment with hysteresis and measurement noise; cycles are timed on relay switches so noise cannot fake oscillations. Ku and Pu are checked against the analytic ultimate point of FOPDT plants.</li>
+          <li>Industrial PID matching a PLC function block: derivative on measurement with a filter (no derivative kick), setpoint weighting, output clamping and conditional-integration anti-windup.</li>
+          <li>Ziegler–Nichols (four variants), Tyreus–Luyben, and Skogestad SIMC from a Smith two-point FOPDT fit; each is scored on overshoot, rise and settling time, IAE/ISE and load-disturbance rejection.</li>
+          <li>Recommends the lowest-IAE rule within an overshoot limit and writes a Markdown report with an ASCII trend. NumPy only; 51 pytest tests on GitHub Actions.</li>
+        </ul>
+      </details>
+      <ul class="tags"><li>PID</li><li>Control systems</li><li>Process control</li><li>PLC</li><li>Simulation</li><li>Python</li></ul>
+      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/pid-autotune-sim" target="_blank" rel="noopener">View on GitHub →</a></p>
     </article>
 
     <article class="card project" data-tags="ml software">
