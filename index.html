@@ -410,7 +410,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="stats">
-    <div class="stat"><b>30</b><small>ENGINEERING PROJECTS</small></div>
+    <div class="stat"><b>31</b><small>ENGINEERING PROJECTS</small></div>
     <div class="stat"><b>2</b><small>RESEARCH PAPERS</small></div>
     <div class="stat"><b>3+</b><small>YEARS LEADING AN NGO</small></div>
     <div class="stat"><b>4</b><small>COMMUNITY PROJECTS DELIVERED</small></div>
@@ -945,6 +945,25 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
       </details>
       <ul class="tags"><li>PID</li><li>Control systems</li><li>Process control</li><li>PLC</li><li>Simulation</li><li>Python</li></ul>
       <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/pid-autotune-sim" target="_blank" rel="noopener">View on GitHub →</a></p>
+    </article>
+
+    <article class="card project" data-tags="hardware ml">
+      <div class="p-top"><h3>predictive-maintenance-rul</h3><span class="chip done">Open source</span></div>
+      <p class="p-meta">Remaining-useful-life prediction and cost-aware maintenance planning for rotating equipment</p>
+      <p class="desc">
+        Predicts how many operating cycles a pump or motor has left from its condition-monitoring sensors, with a calibrated uncertainty band. It flags machines as URGENT, PLAN or OK, writes work orders, and replays unseen machine lives to price the plan. With 0 missed failures, the replay shows 83% lower cost per cycle than run-to-failure and 58% lower than the best calendar plan.
+      </p>
+      <details class="more">
+        <summary>Engineering detail</summary>
+        <ul>
+          <li>Run-to-failure fleet simulator with Weibull lifetimes, sticky operating regimes, unit-to-unit variation and exponential wear curves; ground truth is kept so every forecast can be checked.</li>
+          <li>Per-regime normalisation against each sensor's healthy baseline, monotonicity-based sensor selection (drops noise-only signals automatically) and causal window features (mean, std, slope, last value, age).</li>
+          <li>Age-baseline, ridge and quantile-GBM models ranked by the asymmetric NASA PHM'08 score; split-conformal calibration on held-out machines turned an over-confident interval (6 missed failures) into 0 misses.</li>
+          <li>Policy replay of run-to-failure vs an optimised fixed interval vs predictive (lower bound vs parts lead time), plus Markdown reports and offline or Claude work orders. 50 pytest tests on GitHub Actions.</li>
+        </ul>
+      </details>
+      <ul class="tags"><li>Predictive maintenance</li><li>RUL</li><li>Conformal prediction</li><li>scikit-learn</li><li>Reliability</li><li>Python</li></ul>
+      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/predictive-maintenance-rul" target="_blank" rel="noopener">View on GitHub →</a></p>
     </article>
 
     <article class="card project" data-tags="ml software">
