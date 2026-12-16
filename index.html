@@ -410,7 +410,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="stats">
-    <div class="stat"><b>31</b><small>ENGINEERING PROJECTS</small></div>
+    <div class="stat"><b>32</b><small>ENGINEERING PROJECTS</small></div>
     <div class="stat"><b>2</b><small>RESEARCH PAPERS</small></div>
     <div class="stat"><b>3+</b><small>YEARS LEADING AN NGO</small></div>
     <div class="stat"><b>4</b><small>COMMUNITY PROJECTS DELIVERED</small></div>
@@ -945,6 +945,25 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
       </details>
       <ul class="tags"><li>PID</li><li>Control systems</li><li>Process control</li><li>PLC</li><li>Simulation</li><li>Python</li></ul>
       <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/pid-autotune-sim" target="_blank" rel="noopener">View on GitHub →</a></p>
+    </article>
+
+    <article class="card project" data-tags="hardware software">
+      <div class="p-top"><h3>microgrid-dispatch-optimizer</h3><span class="chip done">Open source</span></div>
+      <p class="p-meta">Cost-optimal energy dispatch for PV + battery + rationed grid + diesel generator sites</p>
+      <p class="desc">
+        Most Lebanese homes and workshops run solar, a battery, a few hours of utility power and a private generator, and the inverter dispatches them with a fixed greedy rule. This project computes the plan a forecast-aware controller would follow and shows the difference in cost, diesel and CO₂. In the sample 48-hour scenario it is 18% cheaper and uses about 70% less diesel.
+      </p>
+      <details class="more">
+        <summary>Engineering detail</summary>
+        <ul>
+          <li>Backward dynamic programming over a 0.1 kWh state-of-charge grid, with vectorised NumPy transition costs: charge/discharge power limits, round-trip efficiency, minimum-SoC reserve, grid and generator capacity, and a value-of-lost-load penalty. An optional terminal-SoC constraint stops the optimiser from draining the battery at the end of the horizon.</li>
+          <li>Rule-based baseline that replicates typical hybrid-inverter logic (PV → load → battery, then battery → grid → generator). The main win comes from pre-charging from cheap utility power before long outages.</li>
+          <li>Seeded synthetic profiles: residential load, a clear-sky PV model at Beirut latitude with daily cloud factor, and a rationed-grid schedule. KPIs cover cost, diesel litres, CO₂, PV self-use and unserved energy, exported as a Markdown report with sparklines and an hourly CSV plan.</li>
+          <li>Optional Claude (claude-opus-5-5) operator summary with a deterministic offline fallback. 17 pytest tests check hourly energy balance, physical limits and optimal ≤ rule-based cost across seeds; they run on GitHub Actions.</li>
+        </ul>
+      </details>
+      <ul class="tags"><li>Energy management</li><li>Solar PV</li><li>Battery storage</li><li>Optimisation</li><li>Dynamic programming</li><li>Python</li></ul>
+      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/microgrid-dispatch-optimizer" target="_blank" rel="noopener">View on GitHub →</a></p>
     </article>
 
     <article class="card project" data-tags="hardware ml">
