@@ -410,7 +410,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="stats">
-    <div class="stat"><b>32</b><small>ENGINEERING PROJECTS</small></div>
+    <div class="stat"><b>33</b><small>ENGINEERING PROJECTS</small></div>
     <div class="stat"><b>2</b><small>RESEARCH PAPERS</small></div>
     <div class="stat"><b>3+</b><small>YEARS LEADING AN NGO</small></div>
     <div class="stat"><b>4</b><small>COMMUNITY PROJECTS DELIVERED</small></div>
@@ -983,6 +983,25 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
       </details>
       <ul class="tags"><li>Predictive maintenance</li><li>RUL</li><li>Conformal prediction</li><li>scikit-learn</li><li>Reliability</li><li>Python</li></ul>
       <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/predictive-maintenance-rul" target="_blank" rel="noopener">View on GitHub →</a></p>
+    </article>
+
+    <article class="card project" data-tags="hardware ml">
+      <div class="p-top"><h3>spc-quality-monitor</h3><span class="chip done">Open source</span></div>
+      <p class="p-meta">Statistical process control and streaming quality alarms for production lines</p>
+      <p class="desc">
+        Turns line measurements, such as fill volumes sampled every 15 minutes, into control charts, alarms and a short briefing for the shift supervisor on what probably changed and what to check first. It runs Shewhart charts, all eight Western Electric run rules, CUSUM and EWMA side by side, and scores each one on simulated faults. At the same false-alarm rate, CUSUM and EWMA catch a 1σ shift 4–5× faster than the classic 3σ rule.
+      </p>
+      <details class="more">
+        <summary>Engineering detail</summary>
+        <ul>
+          <li>X̄-R, X̄-S and I-MR limits with Phase I revision (out-of-control reference subgroups are dropped iteratively). Chart factors are derived from d2/d3 and a closed-form c4 for n = 2–25, and checked against published tables.</li>
+          <li>Causal, de-duplicated Western Electric / Nelson rules 1–8. The two-sided CUSUM (k = 0.5, h = 4.77) and the EWMA with exact time-varying limits (λ = 0.2, L = 2.86) are both calibrated to ARL₀ ≈ 370. A vectorised Monte Carlo ARL study reproduces the closed-form Shewhart values.</li>
+          <li>Streaming <code>SPCMonitor.update()</code> for edge or PLC-gateway use, giving the same alarms as the batch report. A seeded line simulator injects shift, drift, variance, cycle and mixture faults; the benchmark reports detection delay and false alarms per detector.</li>
+          <li>Cp/Cpk/Pp/Ppk with a Bissell confidence interval and ppm estimates, dependency-free SVG charts and Markdown reports. Briefings come from an offline pattern-to-cause advisor or from Claude (claude-opus-5-5). 79 pytest tests run on GitHub Actions.</li>
+        </ul>
+      </details>
+      <ul class="tags"><li>SPC</li><li>Quality engineering</li><li>CUSUM / EWMA</li><li>Process capability</li><li>Industrial automation</li><li>Python</li></ul>
+      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/spc-quality-monitor" target="_blank" rel="noopener">View on GitHub →</a></p>
     </article>
 
     <article class="card project" data-tags="ml software">
