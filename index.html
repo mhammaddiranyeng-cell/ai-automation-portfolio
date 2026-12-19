@@ -410,7 +410,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="stats">
-    <div class="stat"><b>34</b><small>ENGINEERING PROJECTS</small></div>
+    <div class="stat"><b>35</b><small>ENGINEERING PROJECTS</small></div>
     <div class="stat"><b>2</b><small>RESEARCH PAPERS</small></div>
     <div class="stat"><b>3+</b><small>YEARS LEADING AN NGO</small></div>
     <div class="stat"><b>4</b><small>COMMUNITY PROJECTS DELIVERED</small></div>
@@ -633,6 +633,25 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
       </details>
       <ul class="tags"><li>IEC 62443</li><li>ICS/OT</li><li>Purdue model</li><li>Firewall audit</li><li>Python</li><li>Claude</li></ul>
       <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/ot-segmentation-analyzer" target="_blank" rel="noopener">View on GitHub →</a></p>
+    </article>
+
+    <article class="card project" data-tags="hardware software">
+      <div class="p-top"><h3>oee-downtime-analyzer</h3><span class="chip done">Open source</span></div>
+      <p class="p-meta">OEE, Six Big Losses and downtime Pareto from PLC machine-state logs</p>
+      <p class="desc">
+        Takes the two exports almost every PLC or SCADA system can already produce, state changes and part counts, and turns them into OEE numbers a shift supervisor can trust: availability, performance, quality and OEE per machine and per shift, where the time went, and which stop reasons to attack first. A built-in simulator of a sorter-and-baler recycling line means it runs with no hardware and no API key.
+      </p>
+      <details class="more">
+        <summary>Engineering detail</summary>
+        <ul>
+          <li>Explicit Nakajima / ISO 22400 definitions: planned stops are removed from planned time, DOWN/IDLE stops under a configurable threshold count as minor stops (a performance loss), longer ones as breakdowns or starvation (an availability loss). Planned time is split into fully productive time plus the Six Big Losses, and the parts always add up to 100%.</li>
+          <li>MTBF/MTTR, a downtime Pareto by category and reason, and per-shift KPIs from a shift calendar that handles night shifts crossing midnight. PLC state vocabularies (RUNNING, FAULT, STARVED, CHANGEOVER…) are normalised.</li>
+          <li>Data-quality checks flag performance above 100% (wrong ideal cycle time), gaps in the state log and parts counted while the machine never ran. Markdown report with ASCII loss waterfall, or JSON for dashboards.</li>
+          <li>Shift-handover note from Claude (claude-opus-5-5) with a deterministic rule-based fallback. Standard library only at runtime. 27 pytest tests, including a hand-computed one-hour log, run on GitHub Actions.</li>
+        </ul>
+      </details>
+      <ul class="tags"><li>OEE</li><li>Six Big Losses</li><li>MTBF / MTTR</li><li>PLC data</li><li>Industrial automation</li><li>Python</li></ul>
+      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/oee-downtime-analyzer" target="_blank" rel="noopener">View on GitHub →</a></p>
     </article>
 
     <article class="card project" data-tags="hardware ml">
