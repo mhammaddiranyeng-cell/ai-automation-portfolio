@@ -410,7 +410,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="stats">
-    <div class="stat"><b>35</b><small>ENGINEERING PROJECTS</small></div>
+    <div class="stat"><b>36</b><small>ENGINEERING PROJECTS</small></div>
     <div class="stat"><b>2</b><small>RESEARCH PAPERS</small></div>
     <div class="stat"><b>3+</b><small>YEARS LEADING AN NGO</small></div>
     <div class="stat"><b>4</b><small>COMMUNITY PROJECTS DELIVERED</small></div>
@@ -613,6 +613,26 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
       </details>
       <ul class="tags"><li>PQC</li><li>ML-KEM</li><li>OPC UA</li><li>TLS 1.3</li><li>ICS/OT</li><li>Claude</li></ul>
       <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/kemprobe" target="_blank" rel="noopener">View on GitHub →</a></p>
+    </article>
+
+    <article class="card project" data-tags="ml software">
+      <div class="p-top"><h3>prompt-injection-shield</h3><span class="chip done">Open source</span></div>
+      <p class="p-meta">Indirect prompt-injection detector and guard for LLM agents</p>
+      <p class="desc">
+        Agents that browse, read email or call tools ingest text written by strangers, and some of it is written for the model: hidden instructions to ignore the user, leak secrets or call a payment tool. This library scans that content before the model sees it and returns allow, flag or block, with the evidence. It runs fully offline and can gate CI.
+      </p>
+      <details class="more">
+        <summary>Engineering detail</summary>
+        <ul>
+          <li>De-obfuscation layer undoes CSS-hidden text, HTML comments, zero-width and bidi characters, Unicode tag smuggling, homoglyphs and base64 payloads, and reports each as an evasion signal.</li>
+          <li>20 signature rules in English and Arabic across seven OWASP LLM01 categories, run on visible, hidden and decoded views; hits in hidden content weigh more.</li>
+          <li>TF-IDF word + character n-gram logistic regression trained on bundled labelled samples, fused with rules via noisy-OR; on the held-out split the combined detector beats either layer alone.</li>
+          <li>@guarded decorator for agent tools: spotlighting with a randomised boundary, span redaction for medium risk, InjectionBlocked for high risk.</li>
+          <li>Optional Claude judge with offline fallback; CLI with JSON output and exit codes for CI; 47 pytest tests and GitHub Actions CI.</li>
+        </ul>
+      </details>
+      <ul class="tags"><li>LLM security</li><li>Prompt injection</li><li>AI agents</li><li>scikit-learn</li><li>Python</li><li>Claude</li></ul>
+      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/prompt-injection-shield" target="_blank" rel="noopener">View on GitHub →</a></p>
     </article>
 
     <article class="card project" data-tags="software">
