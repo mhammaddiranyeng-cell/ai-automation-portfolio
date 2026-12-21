@@ -410,7 +410,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="stats">
-    <div class="stat"><b>36</b><small>ENGINEERING PROJECTS</small></div>
+    <div class="stat"><b>37</b><small>ENGINEERING PROJECTS</small></div>
     <div class="stat"><b>2</b><small>RESEARCH PAPERS</small></div>
     <div class="stat"><b>3+</b><small>YEARS LEADING AN NGO</small></div>
     <div class="stat"><b>4</b><small>COMMUNITY PROJECTS DELIVERED</small></div>
@@ -593,6 +593,26 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="projects" id="projgrid">
+
+    <article class="card project" data-tags="hardware ml">
+      <div class="p-top"><h3>tinyml-int8-quantizer</h3><span class="chip hot">New · Dec 2026</span></div>
+      <p class="p-meta">Post-training int8 quantisation and bit-exact C export for microcontrollers</p>
+      <p class="desc">
+        Takes a small float32 neural network to an ESP32 or STM32. It quantises to int8, runs integer-only inference and exports dependency-free C99 that gives exactly the same outputs as the Python reference. The demo, a vibration fault classifier, uses 36% of the float model's flash and makes the same prediction as the float model on every test sample.
+      </p>
+      <details class="more">
+        <summary>Engineering detail</summary>
+        <ul>
+          <li>TFLite / CMSIS-NN-style scheme: asymmetric int8 activations with exact zero, symmetric per-tensor or per-channel int8 weights, int32 biases at scale s_in&middot;s_w.</li>
+          <li>Requantisation in Q31 fixed point (multiplier + shift) with gemmlowp SaturatingRoundingDoublingHighMul and RoundingDivideByPOT; ReLU fused as a clamp.</li>
+          <li>Min/max and percentile calibration; Markdown report compares accuracy, top-1 agreement, logit error, flash bytes and RAM arena for each configuration.</li>
+          <li>C export: const arrays in flash, two ping-pong int8 buffers (64 bytes RAM), no malloc; ESP32 Arduino example sketch.</li>
+          <li>50 pytest tests; CI compiles the generated C with -Wall -Werror and checks its int8 logits match Python exactly on the whole test set.</li>
+        </ul>
+      </details>
+      <ul class="tags"><li>TinyML</li><li>int8 quantisation</li><li>ESP32</li><li>Embedded C</li><li>NumPy</li><li>Edge AI</li></ul>
+      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/tinyml-int8-quantizer" target="_blank" rel="noopener">View on GitHub →</a></p>
+    </article>
 
     <article class="card project" data-tags="ml software">
       <div class="p-top"><h3>kemprobe</h3><span class="chip hot">New · Dec 2026</span></div>
