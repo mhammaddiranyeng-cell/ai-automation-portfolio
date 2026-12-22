@@ -410,7 +410,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="stats">
-    <div class="stat"><b>37</b><small>ENGINEERING PROJECTS</small></div>
+    <div class="stat"><b>38</b><small>ENGINEERING PROJECTS</small></div>
     <div class="stat"><b>2</b><small>RESEARCH PAPERS</small></div>
     <div class="stat"><b>3+</b><small>YEARS LEADING AN NGO</small></div>
     <div class="stat"><b>4</b><small>COMMUNITY PROJECTS DELIVERED</small></div>
@@ -593,6 +593,26 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="projects" id="projgrid">
+
+    <article class="card project" data-tags="ml software">
+      <div class="p-top"><h3>yolo-dataset-auditor</h3><span class="chip hot">New · Dec 2026</span></div>
+      <p class="p-meta">Dataset QA for YOLO object detection</p>
+      <p class="desc">
+        Checks a YOLO-format dataset before any GPU time is spent: broken labels, pixel-coordinate exports, duplicate or conflicting boxes, class imbalance and images leaking from train into val. Writes a short report, a cleaned copy of the labels and an exit code for CI. Built while curating the RiverExtract waste-sorting data.
+      </p>
+      <details class="more">
+        <summary>Engineering detail</summary>
+        <ul>
+          <li>Reads Ultralytics data.yaml (directories, .txt image lists, names list or dict) and maps images to labels by the same rule as the trainer.</li>
+          <li>20 finding types across three severities: malformed lines, unknown class ids, zero-area and off-image boxes, tiny or extreme-aspect boxes, same-class duplicates and cross-class conflicts by pairwise IoU.</li>
+          <li>Train/val leakage: exact SHA-1 matches plus a 64-bit perceptual dHash compared with a vectorised NumPy Hamming matrix, so re-encoded or brightened copies are caught too.</li>
+          <li>Per-split class distribution, imbalance ratio, unused classes and classes missing from val; Markdown and JSON reports; --fix writes clipped, de-duplicated labels without touching the source.</li>
+          <li>Synthetic river-waste dataset with planted defects; 27 pytest tests check that every planted defect is found and that no false leaks are reported; GitHub Actions CI.</li>
+        </ul>
+      </details>
+      <ul class="tags"><li>YOLO</li><li>Computer vision</li><li>Data quality</li><li>MLOps</li><li>NumPy</li><li>Python</li></ul>
+      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/yolo-dataset-auditor" target="_blank" rel="noopener">View on GitHub →</a></p>
+    </article>
 
     <article class="card project" data-tags="hardware ml">
       <div class="p-top"><h3>tinyml-int8-quantizer</h3><span class="chip hot">New · Dec 2026</span></div>
