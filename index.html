@@ -410,7 +410,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="stats">
-    <div class="stat"><b>38</b><small>ENGINEERING PROJECTS</small></div>
+    <div class="stat"><b>39</b><small>ENGINEERING PROJECTS</small></div>
     <div class="stat"><b>2</b><small>RESEARCH PAPERS</small></div>
     <div class="stat"><b>3+</b><small>YEARS LEADING AN NGO</small></div>
     <div class="stat"><b>4</b><small>COMMUNITY PROJECTS DELIVERED</small></div>
@@ -593,6 +593,26 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="projects" id="projgrid">
+
+    <article class="card project" data-tags="hardware ml">
+      <div class="p-top"><h3>one-class-defect-inspector</h3><span class="chip hot">New · Dec 2026</span></div>
+      <p class="p-meta">Visual quality inspection trained on good parts only</p>
+      <p class="desc">
+        Finds defects on a production line without a single labelled defect. It learns what good parts look like, sets its reject threshold from the share of good parts you can afford to lose, and shows the operator where the problem is. If the lamp or the focus has changed, it asks for a recheck instead of rejecting good parts.
+      </p>
+      <details class="more">
+        <summary>Engineering detail</summary>
+        <ul>
+          <li>15 multi-scale filter features per 4&times;4 px cell, computed with NumPy and SciPy: no pretrained weights and no GPU.</li>
+          <li>Two detectors: a Gaussian per position (PaDiM-style, Mahalanobis distance) and a coreset memory bank with nearest-neighbour distance (PatchCore-style).</li>
+          <li>Split conformal calibration on held-out good images bounds the average false-reject rate and refuses to run with too few images.</li>
+          <li>The benchmark covers four synthetic products at three defect contrasts. It shows that the memory bank misses a missing print and that the positional model breaks on loose parts.</li>
+          <li>72 pytest tests, pickle-free model files, heat-map overlays, JSON output and exit codes for line integration; GitHub Actions CI.</li>
+        </ul>
+      </details>
+      <ul class="tags"><li>Computer vision</li><li>Anomaly detection</li><li>Quality control</li><li>Conformal prediction</li><li>NumPy</li><li>Edge AI</li></ul>
+      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/one-class-defect-inspector" target="_blank" rel="noopener">View on GitHub →</a></p>
+    </article>
 
     <article class="card project" data-tags="ml software">
       <div class="p-top"><h3>yolo-dataset-auditor</h3><span class="chip hot">New · Dec 2026</span></div>
