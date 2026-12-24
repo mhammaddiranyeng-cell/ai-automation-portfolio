@@ -410,7 +410,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="stats">
-    <div class="stat"><b>39</b><small>ENGINEERING PROJECTS</small></div>
+    <div class="stat"><b>40</b><small>ENGINEERING PROJECTS</small></div>
     <div class="stat"><b>2</b><small>RESEARCH PAPERS</small></div>
     <div class="stat"><b>3+</b><small>YEARS LEADING AN NGO</small></div>
     <div class="stat"><b>4</b><small>COMMUNITY PROJECTS DELIVERED</small></div>
@@ -593,6 +593,27 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="projects" id="projgrid">
+
+    <article class="card project" data-tags="hardware ml">
+      <div class="p-top"><h3>edge-model-ota</h3><span class="chip hot">New · Dec 2026</span></div>
+      <p class="p-meta">Safe over-the-air model updates for edge AI devices</p>
+      <p class="desc">
+        Updates the AI model on a remote device without bricking it. Every release is signed, installed next to the running model and tested on the device itself. If it is wrong, slow or crashing, or the power fails halfway, the device keeps running the old model.
+      </p>
+      <details class="more">
+        <summary>Engineering detail</summary>
+        <ul>
+          <li>Ed25519-signed manifests with SHA-256 per file, optional two-person signing, expiry and downgrade protection.</li>
+          <li>Two slots and one atomically replaced state file. Trial boots are counted before the model loads, so a model that freezes the board is dropped.</li>
+          <li>A simulated power cut before each of the 31 disk steps of an update: every one is survived, and the test fails when the fsync calls are removed.</li>
+          <li>On-device health check on a local golden set: accuracy, drop against the current model and p95 latency.</li>
+          <li>Staged rollout with a binomial test per hardware class. In simulation, failed updates fall from 40 to 7 of 500 devices when one board type is broken, and the healthy boards still get the update.</li>
+          <li>80 pytest tests; GitHub Actions CI.</li>
+        </ul>
+      </details>
+      <ul class="tags"><li>Edge AI</li><li>MLOps</li><li>OTA updates</li><li>Raspberry Pi</li><li>Ed25519</li><li>IoT security</li></ul>
+      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/edge-model-ota" target="_blank" rel="noopener">View on GitHub →</a></p>
+    </article>
 
     <article class="card project" data-tags="hardware ml">
       <div class="p-top"><h3>one-class-defect-inspector</h3><span class="chip hot">New · Dec 2026</span></div>
