@@ -410,7 +410,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="stats">
-    <div class="stat"><b>40</b><small>ENGINEERING PROJECTS</small></div>
+    <div class="stat"><b>41</b><small>ENGINEERING PROJECTS</small></div>
     <div class="stat"><b>2</b><small>RESEARCH PAPERS</small></div>
     <div class="stat"><b>3+</b><small>YEARS LEADING AN NGO</small></div>
     <div class="stat"><b>4</b><small>COMMUNITY PROJECTS DELIVERED</small></div>
@@ -593,6 +593,26 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="projects" id="projgrid">
+
+    <article class="card project" data-tags="ml software">
+      <div class="p-top"><h3>mcp-lockfile</h3><span class="chip hot">New · Dec 2026</span></div>
+      <p class="p-meta">Lockfile and runtime guard for MCP tool servers</p>
+      <p class="desc">
+        AI agents trust the text that a tool server sends them, and that text can change after you approved it. This tool records the approved version, explains every later change, and blocks a changed tool before the agent can read or call it.
+      </p>
+      <details class="more">
+        <summary>Engineering detail</summary>
+        <ul>
+          <li>Full tool definitions and server instructions stored in git with a SHA-256 of canonical JSON; invisible characters show up as escapes in code review.</li>
+          <li>Semantic diff in four severities: poisoning signs, lost safety hints, new parameters, breaking schema changes.</li>
+          <li>stdio proxy that fails closed: changed, unknown, unlisted or duplicated tools are hidden and calls to them refused, including changes in the middle of a session.</li>
+          <li>Lint rules for hidden characters, concealment, secret paths and cross-server references, without false alarms on the joiners used in Arabic, Persian and emoji.</li>
+          <li>103 pytest tests, including end-to-end runs with the official MCP SDK on both sides of the proxy; GitHub Actions CI.</li>
+        </ul>
+      </details>
+      <ul class="tags"><li>MCP</li><li>LLM agents</li><li>AI security</li><li>Supply chain</li><li>Python</li><li>CI/CD</li></ul>
+      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/mcp-lockfile" target="_blank" rel="noopener">View on GitHub →</a></p>
+    </article>
 
     <article class="card project" data-tags="hardware ml">
       <div class="p-top"><h3>edge-model-ota</h3><span class="chip hot">New · Dec 2026</span></div>
