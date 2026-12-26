@@ -410,7 +410,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="stats">
-    <div class="stat"><b>41</b><small>ENGINEERING PROJECTS</small></div>
+    <div class="stat"><b>42</b><small>ENGINEERING PROJECTS</small></div>
     <div class="stat"><b>2</b><small>RESEARCH PAPERS</small></div>
     <div class="stat"><b>3+</b><small>YEARS LEADING AN NGO</small></div>
     <div class="stat"><b>4</b><small>COMMUNITY PROJECTS DELIVERED</small></div>
@@ -593,6 +593,26 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="projects" id="projgrid">
+
+    <article class="card project" data-tags="ml software">
+      <div class="p-top"><h3>water-leak-locator</h3><span class="chip hot">New · Dec 2026</span></div>
+      <p class="p-meta">Finds new leaks in water networks and ranks the pipes to check first</p>
+      <p class="desc">
+        Most water leaks are underground and nobody sees them. This tool notices a new leak from the water a district uses at night, then compares a few pressure loggers with a model of the pipes to show the crew which streets to check first.
+      </p>
+      <details class="more">
+        <summary>Engineering detail</summary>
+        <ul>
+          <li>Batched hydraulic solver (global gradient method, Hazen-Williams losses, pressure-dependent leaks) written in NumPy and SciPy.</li>
+          <li>CUSUM on night flow for the alarm, with an estimate of leak size and start date.</li>
+          <li>Bayesian ranking of every pipe that allows for logger noise, uncertain pipe roughness and a general rise in consumption.</li>
+          <li>In simulation with six loggers, a 4 L/s leak is placed within 59 m (median) and the search zone shrinks to 6% of the pipes. Going to the logger with the biggest pressure drop misses by 360 m.</li>
+          <li>Logger placement, EPANET import, map and Markdown report. 57 pytest tests; GitHub Actions CI.</li>
+        </ul>
+      </details>
+      <ul class="tags"><li>Hydraulic modelling</li><li>Bayesian inference</li><li>Anomaly detection</li><li>Smart water</li><li>NumPy</li><li>EPANET</li></ul>
+      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/water-leak-locator" target="_blank" rel="noopener">View on GitHub →</a></p>
+    </article>
 
     <article class="card project" data-tags="ml software">
       <div class="p-top"><h3>mcp-lockfile</h3><span class="chip hot">New · Dec 2026</span></div>
