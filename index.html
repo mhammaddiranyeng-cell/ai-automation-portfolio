@@ -410,7 +410,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="stats">
-    <div class="stat"><b>42</b><small>ENGINEERING PROJECTS</small></div>
+    <div class="stat"><b>43</b><small>ENGINEERING PROJECTS</small></div>
     <div class="stat"><b>2</b><small>RESEARCH PAPERS</small></div>
     <div class="stat"><b>3+</b><small>YEARS LEADING AN NGO</small></div>
     <div class="stat"><b>4</b><small>COMMUNITY PROJECTS DELIVERED</small></div>
@@ -593,6 +593,26 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="projects" id="projgrid">
+
+    <article class="card project" data-tags="ml software">
+      <div class="p-top"><h3>agent-fault-lab</h3><span class="chip hot">New · Dec 2026</span></div>
+      <p class="p-meta">Fault injection for tool-calling AI agents</p>
+      <p class="desc">
+        An AI agent asks for a refund, the reply gets lost, it tries again and the customer is paid twice. This lab makes every tool call fail in every way, runs the agent again each time, and compares what the agent says with what really happened.
+      </p>
+      <details class="more">
+        <summary>Engineering detail</summary>
+        <ul>
+          <li>Six fault types, including a timeout after the action was done, which looks to the agent exactly like a timeout before it.</li>
+          <li>Breadth-first search over combinations of faults. Every unsafe result comes with a minimal plan that can be replayed step by step.</li>
+          <li>Three simulated scenarios with different defences: idempotency keys for refunds, version checks and undo for stock transfers, fresh sensor samples for chlorine dosing.</li>
+          <li>With up to two faults, a script that retries every error is safe in 58% of the refund plans and a careful one in 98%. The two remaining failures were fixed in the email tool, not in the agent.</li>
+          <li>Runs your own agent or a Claude agent (Messages API tool use), with Markdown and JSON reports and a CI gate. 72 pytest tests; GitHub Actions CI.</li>
+        </ul>
+      </details>
+      <ul class="tags"><li>LLM agents</li><li>Fault injection</li><li>Reliability</li><li>Claude API</li><li>Python</li><li>CI/CD</li></ul>
+      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/agent-fault-lab" target="_blank" rel="noopener">View on GitHub →</a></p>
+    </article>
 
     <article class="card project" data-tags="ml software">
       <div class="p-top"><h3>water-leak-locator</h3><span class="chip hot">New · Dec 2026</span></div>
