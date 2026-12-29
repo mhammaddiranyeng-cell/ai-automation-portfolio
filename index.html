@@ -410,7 +410,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="stats">
-    <div class="stat"><b>43</b><small>ENGINEERING PROJECTS</small></div>
+    <div class="stat"><b>44</b><small>ENGINEERING PROJECTS</small></div>
     <div class="stat"><b>2</b><small>RESEARCH PAPERS</small></div>
     <div class="stat"><b>3+</b><small>YEARS LEADING AN NGO</small></div>
     <div class="stat"><b>4</b><small>COMMUNITY PROJECTS DELIVERED</small></div>
@@ -593,6 +593,26 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="projects" id="projgrid">
+
+    <article class="card project" data-tags="hardware software">
+      <div class="p-top"><h3>sensor-replay-detector</h3><span class="chip hot">New · Dec 2026</span></div>
+      <p class="p-meta">Finds replayed or forged sensor data on industrial control loops</p>
+      <p class="desc">
+        Stuxnet played old sensor readings back to the operators while it damaged the machines. This tool adds a small secret signal to the actuator command and checks that the sensor reacts to it. A recording cannot react, so it is found.
+      </p>
+      <details class="more">
+        <summary>Engineering detail</summary>
+        <ul>
+          <li>Watermark signs come from HMAC-SHA256 of a sample counter, so they cannot be predicted without the key.</li>
+          <li>An ARX model is fitted from a commissioning log, with order and dead time chosen by BIC. CUSUM tests then look for a missing response or a changed process.</li>
+          <li>On a simulated tank loop, all replays are found in 96 s (median), long before the overflow trip at about 250 s. Without the watermark, 2% are found.</li>
+          <li>Separates a sensor that is not live from a real process upset, and refuses to say OK when the key is wrong.</li>
+          <li>Limits are measured too: an attacker who can read the commands and has a good process model is not seen. 40 pytest tests; GitHub Actions CI.</li>
+        </ul>
+      </details>
+      <ul class="tags"><li>ICS/OT security</li><li>Control systems</li><li>System identification</li><li>Anomaly detection</li><li>NumPy</li><li>Python</li></ul>
+      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/sensor-replay-detector" target="_blank" rel="noopener">View on GitHub →</a></p>
+    </article>
 
     <article class="card project" data-tags="ml software">
       <div class="p-top"><h3>agent-fault-lab</h3><span class="chip hot">New · Dec 2026</span></div>
