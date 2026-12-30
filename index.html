@@ -410,7 +410,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="stats">
-    <div class="stat"><b>44</b><small>ENGINEERING PROJECTS</small></div>
+    <div class="stat"><b>45</b><small>ENGINEERING PROJECTS</small></div>
     <div class="stat"><b>2</b><small>RESEARCH PAPERS</small></div>
     <div class="stat"><b>3+</b><small>YEARS LEADING AN NGO</small></div>
     <div class="stat"><b>4</b><small>COMMUNITY PROJECTS DELIVERED</small></div>
@@ -593,6 +593,26 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="projects" id="projgrid">
+
+    <article class="card project" data-tags="ml software">
+      <div class="p-top"><h3>pv-soiling-planner</h3><span class="chip hot">New · Dec 2026</span></div>
+      <p class="p-meta">Measures dust loss on solar plants and decides when a wash pays off</p>
+      <p class="desc">
+        In dusty regions, solar panels lose output every day until they are washed. A dead string looks the same in the logs, but washing does not fix it. This tool separates the two, then says when a wash is worth its price or when to wait for rain.
+      </p>
+      <details class="more">
+        <summary>Engineering detail</summary>
+        <ul>
+          <li>Dynamic programming finds the best sawtooth fit for the whole year: falling lines while dust builds up, jumps when something happens.</li>
+          <li>A Viterbi search explains all jumps together as rain, wash, dust storm, string fault or repair. Water removes dust but cannot revive a string.</li>
+          <li>On 40 simulated plants not used for tuning, the dust loss is within 0.6 points of the truth on average (1.8 to 3.0 for the simple method), and 35 of 40 string faults are found.</li>
+          <li>A stochastic dynamic programme sets the wash threshold per day. On simulated years it has not seen, it costs 18% to 33% less than the best fixed calendar.</li>
+          <li>Limits are stated: all results are simulated, and the uncertainty range is too narrow. 35 pytest tests; GitHub Actions CI.</li>
+        </ul>
+      </details>
+      <ul class="tags"><li>Solar energy</li><li>Predictive maintenance</li><li>Changepoint detection</li><li>Dynamic programming</li><li>NumPy</li><li>Python</li></ul>
+      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/pv-soiling-planner" target="_blank" rel="noopener">View on GitHub →</a></p>
+    </article>
 
     <article class="card project" data-tags="hardware software">
       <div class="p-top"><h3>sensor-replay-detector</h3><span class="chip hot">New · Dec 2026</span></div>
