@@ -410,7 +410,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="stats">
-    <div class="stat"><b>45</b><small>ENGINEERING PROJECTS</small></div>
+    <div class="stat"><b>46</b><small>ENGINEERING PROJECTS</small></div>
     <div class="stat"><b>2</b><small>RESEARCH PAPERS</small></div>
     <div class="stat"><b>3+</b><small>YEARS LEADING AN NGO</small></div>
     <div class="stat"><b>4</b><small>COMMUNITY PROJECTS DELIVERED</small></div>
@@ -593,6 +593,26 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="projects" id="projgrid">
+
+    <article class="card project" data-tags="ml software">
+      <div class="p-top"><h3>llm-cascade-calibrator</h3><span class="chip hot">New · Dec 2026</span></div>
+      <p class="p-meta">Cuts LLM cost with a statistical limit on quality loss</p>
+      <p class="desc">
+        A small AI model can answer most requests at a fraction of the price, and a large one takes the hard ones. The difficult part is deciding when to trust the small one. This tool sets that threshold from data, with a promise on how many answers may get worse, and raises an alarm when the promise no longer holds.
+      </p>
+      <details class="more">
+        <summary>Engineering detail</summary>
+        <ul>
+          <li>An exact binomial upper bound (Clopper-Pearson) on the harm rate picks the lowest safe threshold. Harm only grows as the threshold drops, so testing every threshold needs no correction.</li>
+          <li>Benchmark on two real digit classifiers, 2,000 calibration logs per size: the usual method breaks a 3% target in 46% to 55% of runs, the calibrated one in 4% to 9%, with 10% allowed. It saves 64% to 76% of the cost.</li>
+          <li>The production monitor can be read after every request without extra false alarms. It audits a random share of requests, and an alarm sends all traffic to the strong model.</li>
+          <li>Claude Haiku 5.5 and Opus 5.5 can build the calibration log for classification tasks, with structured outputs and cost tracking. Mock models are used without a key.</li>
+          <li>Limits are stated: the benchmark uses classifiers, not live LLMs, and the promise needs traffic that looks like the log. 39 pytest tests; GitHub Actions CI.</li>
+        </ul>
+      </details>
+      <ul class="tags"><li>LLMOps</li><li>Model routing</li><li>Claude API</li><li>Statistics</li><li>SciPy</li><li>Python</li></ul>
+      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/llm-cascade-calibrator" target="_blank" rel="noopener">View on GitHub →</a></p>
+    </article>
 
     <article class="card project" data-tags="ml software">
       <div class="p-top"><h3>pv-soiling-planner</h3><span class="chip hot">New · Dec 2026</span></div>
