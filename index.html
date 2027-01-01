@@ -410,7 +410,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="stats">
-    <div class="stat"><b>46</b><small>ENGINEERING PROJECTS</small></div>
+    <div class="stat"><b>47</b><small>ENGINEERING PROJECTS</small></div>
     <div class="stat"><b>2</b><small>RESEARCH PAPERS</small></div>
     <div class="stat"><b>3+</b><small>YEARS LEADING AN NGO</small></div>
     <div class="stat"><b>4</b><small>COMMUNITY PROJECTS DELIVERED</small></div>
@@ -593,6 +593,26 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="projects" id="projgrid">
+
+    <article class="card project" data-tags="hardware software">
+      <div class="p-top"><h3>modbus-map-miner</h3><span class="chip hot">New · Jan 2027</span></div>
+      <p class="p-meta">Works out the register map of a Modbus device when the manual is missing</p>
+      <p class="desc">
+        Meters, drives and machine panels send plain 16-bit numbers, and only the manual says what they mean. When it is lost or wrong, an engineer tries combinations by hand. This tool records the raw values for a few minutes and works out the map, with a confidence for every field.
+      </p>
+      <details class="more">
+        <summary>Engineering detail</summary>
+        <ul>
+          <li>Minimum description length: each possible type is scored by how many bits it needs to write down the log. The right reading is the short one.</li>
+          <li>Dynamic programming cuts the block into fields and finds the byte order of the device. Forward-backward gives the confidence and the runner-up for doubtful fields.</li>
+          <li>On 200 simulated devices not used for development, 99.5% of moving fields are fully correct, against 76.2% for the usual method by hand, which was also given the byte order. Fields stated above 99% are right 99.9% of the time.</li>
+          <li>Readings noted from the display find the matching register and scale, with the probability of a chance match. The Modbus/TCP client can only read.</li>
+          <li>Limits are stated: all results are simulated, and 64-bit and BCD values are not covered. 57 pytest tests; GitHub Actions CI.</li>
+        </ul>
+      </details>
+      <ul class="tags"><li>Modbus</li><li>Industrial automation</li><li>Reverse engineering</li><li>Dynamic programming</li><li>NumPy</li><li>Python</li></ul>
+      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/modbus-map-miner" target="_blank" rel="noopener">View on GitHub →</a></p>
+    </article>
 
     <article class="card project" data-tags="ml software">
       <div class="p-top"><h3>llm-cascade-calibrator</h3><span class="chip hot">New · Dec 2026</span></div>
