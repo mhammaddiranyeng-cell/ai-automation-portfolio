@@ -410,7 +410,7 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="stats">
-    <div class="stat"><b>47</b><small>ENGINEERING PROJECTS</small></div>
+    <div class="stat"><b>48</b><small>ENGINEERING PROJECTS</small></div>
     <div class="stat"><b>2</b><small>RESEARCH PAPERS</small></div>
     <div class="stat"><b>3+</b><small>YEARS LEADING AN NGO</small></div>
     <div class="stat"><b>4</b><small>COMMUNITY PROJECTS DELIVERED</small></div>
@@ -593,6 +593,26 @@ footer{border-top:1px solid var(--line-soft); padding:26px 0 44px; margin-top:56
   </div>
 
   <div class="projects" id="projgrid">
+
+    <article class="card project" data-tags="ml software">
+      <div class="p-top"><h3>semantic-cache-guard</h3><span class="chip hot">New · Jan 2027</span></div>
+      <p class="p-meta">Stops an LLM cache from serving the wrong answer</p>
+      <p class="desc">
+        AI apps save money by reusing an old answer when a new question looks similar. But "convert 100 USD" and "convert 10 USD" look almost the same and need different answers. This cache checks that two questions really ask the same thing before it reuses anything, in English and Arabic.
+      </p>
+      <details class="more">
+        <summary>Engineering detail</summary>
+        <ul>
+          <li>Similarity only finds candidates. A guard then compares numbers, units, codes, quotes, negation, direction, question type, tense, person and every remaining word. An unknown word means "not sure", which calls the model.</li>
+          <li>On 93 hard question pairs that I wrote, it served 0 of 63 wrong answers and reused 17 of 30 correct ones. Similarity alone at a 0.85 threshold served 27 wrong answers and reused 8.</li>
+          <li>Attacking it with 160 more pairs and random word swaps found holes the benchmark had missed, such as "5 am" and "5". They are fixed and kept as regression tests.</li>
+          <li>Tenants, users, models and system prompts never share answers. When a source document changes, its answers are removed, including one still being written.</li>
+          <li>An optional Claude judge decides unsure cases and fails closed; it is tested with a fake client only. 216 pytest tests; GitHub Actions CI.</li>
+        </ul>
+      </details>
+      <ul class="tags"><li>LLM</li><li>Semantic cache</li><li>Claude API</li><li>Arabic NLP</li><li>SQLite</li><li>Python</li></ul>
+      <p class="p-meta"><a href="https://github.com/mhammaddiranyeng-cell/semantic-cache-guard" target="_blank" rel="noopener">View on GitHub →</a></p>
+    </article>
 
     <article class="card project" data-tags="hardware software">
       <div class="p-top"><h3>modbus-map-miner</h3><span class="chip hot">New · Jan 2027</span></div>
